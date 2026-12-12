@@ -135,7 +135,7 @@ h2{font-size:clamp(32px,4.2vw,56px);letter-spacing:-.005em}
 .idea .in{background:var(--ink);color:var(--on);border-radius:clamp(28px,4vw,56px);padding:clamp(32px,5vw,72px);display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:32px;align-items:end;position:relative;overflow:hidden}
 .idea h2{margin-bottom:16px;max-width:14em}
 .idea p{color:#b6bcc6;max-width:32em;font-size:18px}
-.idea .mark{position:absolute;left:-40px;top:-50px;width:260px;opacity:.13}
+.idea .mark{pointer-events:none;position:absolute;left:-40px;top:-50px;width:260px;opacity:.13}
 @media(max-width:820px){.idea .in{grid-template-columns:minmax(0,1fr)}}
 /* faq */
 .faq{padding-block:clamp(56px,8vw,112px)}
@@ -150,6 +150,7 @@ details p{color:var(--slate);padding-bottom:22px;max-width:40em}
 footer{background:var(--ink);color:#a6acb6;padding-block:40px;font-size:15px}
 footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
 footer .logo{color:var(--on)}
+.wa-link{display:inline-flex;align-items:center;min-height:44px;color:var(--on);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--lime)}.wa-link:hover{color:var(--lime)}
 /* drawer */
 .scrim{position:fixed;inset:0;background:#0e1116aa;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
 .drawer{position:fixed;top:12px;bottom:12px;left:12px;width:min(440px,calc(100% - 24px));background:var(--white);border-radius:28px;z-index:31;transform:translateX(calc(-100% - 24px));transition:transform .3s cubic-bezier(.6,0,.2,1);display:flex;flex-direction:column;overflow:hidden}
@@ -233,7 +234,7 @@ textarea{min-height:88px;resize:vertical}
     <h2>فكرتك مش موجودة بالقائمة؟</h2>
     <p>نظام لمحلك، أداة لشغل شركتك، أو تطبيق من الصفر. احكيلنا عنها، ومنرجعلك خلال يوم بخطة وسعر ومدة.</p>
   </div>
-  <a class="pill lime" id="ideaBtn" href="#">احكيلنا عن فكرتك</a>
+  <a class="pill lime" id="ideaBtn" href="#" target="_blank" rel="noopener" style="position:relative;z-index:1">احكيلنا عن فكرتك</a>
 </div></section>
 
 <section class="faq w" id="faq"><div class="in">
@@ -244,7 +245,7 @@ textarea{min-height:88px;resize:vertical}
 <footer class="w"><div class="in">
   <a class="logo" href="#top"><span class="word">wasla.</span><span class="ar">وَصلة</span></a>
   <span>من الفكرة إلى منتج شغّال</span>
-  <span>واتساب <span dir="ltr" id="numTxt"></span></span>
+  <a class="wa-link" id="numLink" href="#" target="_blank" rel="noopener">واتساب <span dir="ltr" id="numTxt"></span></a>
   <span>© <span id="yr"></span></span>
 </div></footer>
 
@@ -368,6 +369,7 @@ $('qa').innerHTML=[
 const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 $('ideaBtn').href=wa('مرحبا وصلة، عندي فكرة مشروع وبدي أحكيلكم عنها.');
 $('numTxt').textContent='+962 '+WA.slice(3);
+$('numLink').href=wa('مرحبا وصلة');
 $('yr').textContent=new Date().getFullYear();
 try{const s=JSON.parse(localStorage.getItem('wasla-me')||'{}');if(s.name)$('name').value=s.name;if(s.phone)$('phone').value=s.phone}catch(e){}
 $('f').addEventListener('submit',e=>{
