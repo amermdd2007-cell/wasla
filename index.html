@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>وصلة</title>
 <meta name="claude:search" content="متجر إلكتروني عربي لخدمات رقمية باسم وصلة: مواقع، متاجر، تطبيقات، أنظمة وتصميم. الزائر يختار نوع المشروع ويشوفه يتحول من رسمة أولية لمنتج جاهز، يضيف الخدمات للسلة ويرسل الطلب كرسالة واتساب. أرضية فاتحة مع لوحات داكنة وأخضر ليموني ومنحنى شعار وصلة.">
-<script>try{const t=localStorage.getItem('wasla-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{const h=document.documentElement,t=localStorage.getItem('wasla-theme');if(t)h.dataset.theme=t;if(localStorage.getItem('wasla-lang')==='en'){h.lang='en';h.dir='ltr'}}catch(e){}</script>
 <link rel="icon" type="image/svg+xml" href="assets/wasla-mark.svg">
 <meta property="og:title" content="وصلة | من الفكرة إلى منتج شغّال">
 <meta property="og:description" content="مواقع، تطبيقات، أنظمة وتصميم بأسعار مبدئية معروفة. اطلب خدمتك واتساب.">
@@ -45,8 +45,30 @@ header .in{display:flex;align-items:center;gap:32px;height:72px}
 nav{display:flex;gap:26px;margin-inline-start:auto;color:var(--slate);font-weight:500;font-size:15.5px}
 nav a:hover{color:var(--fg)}
 @media(max-width:760px){nav{display:none}}
-.cartBtn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 6px 0 16px;border-radius:999px;background:var(--white);border:1px solid var(--rule);font-weight:600;font-size:15px}
-.mode{margin-inline-end:-20px}@media(max-width:760px){.mode{margin-inline-start:auto}}
+.cartBtn{display:flex;align-items:center;gap:8px;min-height:44px;padding-block:0;padding-inline:16px 6px;border-radius:999px;background:var(--white);border:1px solid var(--rule);font-weight:600;font-size:15px}
+.mode,.lang{margin-inline-end:-20px}@media(max-width:760px){.lang{margin-inline-start:auto}}
+/* language switch: the lime thumb slides, then the header parts glide to their mirrored places */
+.lang{direction:ltr;position:relative;flex:none;display:grid;grid-template-columns:1fr 1fr;place-items:center;width:80px;height:44px;padding:0 4px;border-radius:999px;border:1px solid var(--rule);background:var(--white);color:var(--slate);font-weight:600;font-size:14px;line-height:1}
+.lang span{position:relative;transition:color .3s}
+.lang i{position:absolute;top:4px;bottom:4px;left:4px;width:35px;border-radius:999px;background:var(--lime);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+:root[lang=ar] .lang i{transform:translateX(35px)}
+:root[lang=ar] .lang [lang=ar],:root[lang=en] .lang [lang=en]{color:var(--ink)}
+.lang:hover{border-color:var(--fg)}
+header{view-transition-name:bar}header .logo{view-transition-name:logo}.lang{view-transition-name:lang}.mode{view-transition-name:mode}.cartBtn{view-transition-name:cart}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.6,0,.2,1)}
+::view-transition-old(root){animation:vtOut .18s ease-in both}
+::view-transition-new(root){animation:vtIn .36s .14s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vtOut{to{opacity:0}}
+@keyframes vtIn{from{opacity:0;transform:translateY(10px)}}
+.cartBtn svg{display:none}
+/* phones: the cart becomes an icon with a counter, so the header fits */
+@media(max-width:480px){
+header .in{gap:8px}.mode,.lang{margin-inline-end:0}header .logo{flex:none}header .logo .ar{display:none}
+.cartBtn{position:relative;flex:none;width:44px;justify-content:center;padding-inline:0}.cartBtn svg{display:block}
+.cartBtn span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header .cartBtn em{position:absolute;top:-4px;inset-inline-end:-4px;min-width:20px;height:20px;border-radius:10px;font-size:12px;line-height:1;background:var(--lime);color:var(--ink)}
+}
+@media(max-width:340px){header .logo .word{display:none}}
 .cartBtn em{font-style:normal;background:var(--ink);color:var(--lime);min-width:32px;height:32px;border-radius:16px;display:grid;place-items:center;font-size:14px}
 /* hero */
 .hero .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,4vw,64px);align-items:center;padding-block:clamp(24px,4vw,56px) clamp(56px,7vw,96px)}
@@ -86,18 +108,19 @@ h1 .wd{display:inline-block;animation:rise .8s cubic-bezier(.2,.7,.2,1) both;ani
 .pen{transition:none}
 .chips button{position:relative;overflow:hidden;isolation:isolate}
 .chips button[aria-pressed=true]::before{content:"";position:absolute;inset:0;background:var(--tick);transform-origin:right;transform:scaleX(0);z-index:-1}
+[dir=ltr] .chips button::before{transform-origin:left!important}
 .auto .chips button[aria-pressed=true]::before{animation:tick var(--t) linear forwards}
 @keyframes tick{to{transform:scaleX(1)}}
 .flyer{position:fixed;z-index:50;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px var(--ink);pointer-events:none}
 @keyframes bump{40%{transform:scale(1.35)}}
 .cartBtn em.bump{animation:bump .45s cubic-bezier(.3,1.6,.5,1)}
-.track .line{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.6,0,.2,1)}
-.track.on .line{stroke-dashoffset:0}
+.track svg:first-child{clip-path:inset(0 0 0 100%);transition:clip-path 1.8s cubic-bezier(.6,0,.2,1)}
+.track.on svg:first-child{clip-path:inset(0)}
 .track ellipse{transform-box:fill-box;transform-origin:center;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
 .track.on ellipse{transform:none}
 .steps>div{transition:opacity .6s,transform .6s}
 .js .track:not(.on) .steps>div{opacity:.25;transform:translateY(10px)}
-@media(prefers-reduced-motion:reduce){.track .line{stroke-dashoffset:0}.track ellipse{transform:none}.js .track:not(.on) .steps>div{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.track svg:first-child{clip-path:none}.track ellipse{transform:none}.js .track:not(.on) .steps>div{opacity:1;transform:none}}
 /* catalog */
 .cat{background:var(--white);padding-block:clamp(56px,8vw,112px)}
 .ch{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:clamp(32px,4vw,52px)}
@@ -123,6 +146,7 @@ h2{font-size:clamp(32px,4.2vw,56px);letter-spacing:-.005em}
 .proc{padding-block:clamp(56px,8vw,112px)}
 .track{position:relative;margin-top:clamp(28px,4vw,48px)}
 .track svg{position:absolute;inset:0 0 auto 0;width:100%;height:120px}
+[dir=ltr] .track svg{transform:scaleX(-1)}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative;padding-top:132px}
 .steps h3{font-size:21px;margin-bottom:8px}
 .steps p{color:var(--slate);font-size:16px}
@@ -135,7 +159,7 @@ h2{font-size:clamp(32px,4.2vw,56px);letter-spacing:-.005em}
 .idea .in{background:var(--ink);color:var(--on);border-radius:clamp(28px,4vw,56px);padding:clamp(32px,5vw,72px);display:grid;grid-template-columns:minmax(0,1.4fr) auto;gap:32px;align-items:end;position:relative;overflow:hidden}
 .idea h2{margin-bottom:16px;max-width:14em}
 .idea p{color:#b6bcc6;max-width:32em;font-size:18px}
-.idea .mark{pointer-events:none;position:absolute;left:-40px;top:-50px;width:260px;opacity:.13}
+.idea .mark{pointer-events:none;position:absolute;inset-inline-end:-40px;top:-50px;width:260px;opacity:.13}
 @media(max-width:820px){.idea .in{grid-template-columns:minmax(0,1fr)}}
 /* faq */
 .faq{padding-block:clamp(56px,8vw,112px)}
@@ -153,8 +177,9 @@ footer .logo{color:var(--on)}
 .wa-link{display:inline-flex;align-items:center;min-height:44px;color:var(--on);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--lime)}.wa-link:hover{color:var(--lime)}
 /* drawer */
 .scrim{position:fixed;inset:0;background:#0e1116aa;opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
-.drawer{position:fixed;top:12px;bottom:12px;left:12px;width:min(440px,calc(100% - 24px));background:var(--white);border-radius:28px;z-index:31;transform:translateX(calc(-100% - 24px));transition:transform .3s cubic-bezier(.6,0,.2,1);display:flex;flex-direction:column;overflow:hidden}
-.open .scrim{opacity:1;pointer-events:auto}.open .drawer{transform:none}
+.drawer{position:fixed;top:12px;bottom:12px;inset-inline-end:12px;width:min(440px,calc(100% - 24px));background:var(--white);border-radius:28px;z-index:31;transform:translateX(calc(-100% - 24px));transition:transform .3s cubic-bezier(.6,0,.2,1);display:flex;flex-direction:column;overflow:hidden}
+[dir=ltr] .drawer{transform:translateX(calc(100% + 24px))}
+.open .scrim{opacity:1;pointer-events:auto}.open .drawer.drawer{transform:none}
 .dh{display:flex;justify-content:space-between;align-items:center;padding:16px 16px 12px 24px}
 .dh h2{font-size:22px}
 .x{width:44px;height:44px;border-radius:50%;background:var(--paper);font-size:22px}
@@ -168,6 +193,7 @@ form{display:grid;gap:12px}
 label{display:grid;gap:6px;font-size:14.5px;font-weight:600}
 input,textarea{font:16px "IBM Plex Sans Arabic";padding:12px 14px;min-height:50px;border:1.5px solid var(--rule);border-radius:14px;background:var(--paper);color:var(--fg);width:100%}
 input:focus,textarea:focus{outline:0;border-color:var(--fg)}
+#phone{text-align:right}[dir=ltr] #phone{text-align:left}
 textarea{min-height:88px;resize:vertical}
 .out{font-size:15px;background:var(--okbg);border-radius:14px;padding:14px}
 .out:empty{display:none}.out a{font-weight:700;text-decoration:underline}
@@ -182,22 +208,23 @@ textarea{min-height:88px;resize:vertical}
     <svg width="36" height="36" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="52" fill="#0E1116"/><path d="M58 138 C 58 70, 142 130, 142 62" fill="none" stroke="#C8F560" stroke-width="16" stroke-linecap="round"/><circle cx="58" cy="138" r="21" fill="#0E1116" stroke="#C8F560" stroke-width="14"/><circle cx="142" cy="62" r="28" fill="#C8F560"/></svg>
     <span class="word">wasla.</span><span class="ar">وَصلة</span>
   </a>
-  <nav aria-label="أقسام الموقع"><a href="#services">الخدمات</a><a href="#process">طريقة الشغل</a><a href="#idea">مشروع خاص</a><a href="#faq">أسئلة</a></nav>
-  <button class="mode" id="mode" type="button" aria-label="بدّل بين الوضع الفاتح والغامق"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
-  <button class="cartBtn" id="cartOpen" type="button">السلة <em id="count">0</em></button>
+  <nav aria-label="أقسام الموقع" data-en-label="Site sections"><a href="#services" data-en="Services">الخدمات</a><a href="#process" data-en="How we work">طريقة الشغل</a><a href="#idea" data-en="Custom project">مشروع خاص</a><a href="#faq" data-en="FAQ">أسئلة</a></nav>
+  <button class="lang" id="lang" type="button" aria-label="Switch to English"><i></i><span lang="en">EN</span><span lang="ar">ع</span></button>
+  <button class="mode" id="mode" type="button" aria-label="بدّل بين الوضع الفاتح والغامق" data-en-label="Switch between light and dark mode"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+  <button class="cartBtn" id="cartOpen" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1"/></svg><span data-en="Cart">السلة</span> <em id="count">0</em></button>
 </div></header>
 
 <section class="hero w" id="top"><div class="in">
   <div>
-    <h1 id="h1">من الفكرة إلى منتج شغّال</h1>
-    <p class="sub">بنصمم وبنبرمج مواقع وتطبيقات وأنظمة للمشاريع الصغيرة والمتوسطة. كل خدمة إلها سعر مبدئي، والسعر النهائي مكتوب قبل ما نبدأ.</p>
+    <h1 id="h1" data-en="From idea to working product">من الفكرة إلى منتج شغّال</h1>
+    <p class="sub" data-en="We design and build websites, apps and systems for small and medium businesses. Every service has a starting price, and you get the final price in writing before we start.">بنصمم وبنبرمج مواقع وتطبيقات وأنظمة للمشاريع الصغيرة والمتوسطة. كل خدمة إلها سعر مبدئي، والسعر النهائي مكتوب قبل ما نبدأ.</p>
     <div class="pick">
-      <p>شو بدك تبني؟</p>
-      <div class="chips" id="chips" role="group" aria-label="نوع المشروع"></div>
+      <p data-en="What do you want to build?">شو بدك تبني؟</p>
+      <div class="chips" id="chips" role="group" aria-label="نوع المشروع" data-en-label="Project type"></div>
     </div>
   </div>
   <div class="stage sketch" id="stage" aria-live="polite">
-    <svg class="v" viewBox="0 0 560 360" id="view" role="img" aria-label="معاينة المشروع"></svg>
+    <svg class="v" viewBox="0 0 560 360" id="view" role="img" aria-label="معاينة المشروع" data-en-label="Project preview"></svg>
     <div class="meta">
       <div><h3 id="mT"></h3><span class="s" id="mS"></span></div>
       <div class="pr" id="mP"></div>
@@ -208,18 +235,18 @@ textarea{min-height:88px;resize:vertical}
 
 <section class="cat w" id="services"><div class="in">
   <div class="ch">
-    <h2>كل الخدمات</h2>
-    <p>اختار خدمة أو أكثر وأضفها للسلة. لما تبعت الطلب، بنرجعلك على الواتساب لنتفق على التفاصيل.</p>
+    <h2 data-en="All services">كل الخدمات</h2>
+    <p data-en="Pick one or more services and add them to your cart. Once you send the order, we reply on WhatsApp to agree on the details.">اختار خدمة أو أكثر وأضفها للسلة. لما تبعت الطلب، بنرجعلك على الواتساب لنتفق على التفاصيل.</p>
   </div>
   <div class="groups" id="groups"></div>
-  <p class="fine">الأسعار بالدولار الأمريكي، وهي أسعار مبدئية. السعر النهائي مكتوب قبل ما نبدأ.</p>
+  <p class="fine" data-en="Prices are in US dollars and are starting prices. You get the final price in writing before we start.">الأسعار بالدولار الأمريكي، وهي أسعار مبدئية. السعر النهائي مكتوب قبل ما نبدأ.</p>
 </div></section>
 
 <section class="proc w" id="process"><div class="in">
-  <h2>طريقة الشغل</h2>
+  <h2 data-en="How we work">طريقة الشغل</h2>
   <div class="track">
     <svg viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
-      <path class="line" pathLength="1" d="M985 96 C 760 96, 700 24, 500 60 S 180 24, 15 24" fill="none" style="stroke:var(--rule)" stroke-width="3" vector-effect="non-scaling-stroke"/>
+      <path class="line" d="M985 96 C 760 96, 700 24, 500 60 S 180 24, 15 24" fill="none" style="stroke:var(--rule)" stroke-width="3" vector-effect="non-scaling-stroke"/>
     </svg>
     <svg viewBox="0 0 1000 120" aria-hidden="true" preserveAspectRatio="none" style="pointer-events:none">
     </svg>
@@ -231,37 +258,37 @@ textarea{min-height:88px;resize:vertical}
 <section class="idea w" id="idea"><div class="in">
   <svg class="mark" viewBox="0 0 200 200" aria-hidden="true"><path d="M58 138 C 58 70, 142 130, 142 62" fill="none" stroke="#C8F560" stroke-width="16" stroke-linecap="round"/><circle cx="58" cy="138" r="21" fill="none" stroke="#C8F560" stroke-width="14"/><circle cx="142" cy="62" r="28" fill="#C8F560"/></svg>
   <div>
-    <h2>فكرتك مش موجودة بالقائمة؟</h2>
-    <p>نظام لمحلك، أداة لشغل شركتك، أو تطبيق من الصفر. احكيلنا عنها، ومنرجعلك خلال يوم بخطة وسعر ومدة.</p>
+    <h2 data-en="Don't see your idea on the list?">فكرتك مش موجودة بالقائمة؟</h2>
+    <p data-en="A system for your shop, a tool for your company, or an app from scratch. Tell us about it and we will get back to you within a day with a plan, a price and a timeline.">نظام لمحلك، أداة لشغل شركتك، أو تطبيق من الصفر. احكيلنا عنها، ومنرجعلك خلال يوم بخطة وسعر ومدة.</p>
   </div>
-  <a class="pill lime" id="ideaBtn" href="#" target="_blank" rel="noopener" style="position:relative;z-index:1">احكيلنا عن فكرتك</a>
+  <a class="pill lime" id="ideaBtn" href="#" target="_blank" rel="noopener" style="position:relative;z-index:1" data-en="Tell us your idea">احكيلنا عن فكرتك</a>
 </div></section>
 
 <section class="faq w" id="faq"><div class="in">
-  <h2>أسئلة بتتكرر</h2>
+  <h2 data-en="Common questions">أسئلة بتتكرر</h2>
   <div id="qa"></div>
 </div></section>
 
 <footer class="w"><div class="in">
   <a class="logo" href="#top"><span class="word">wasla.</span><span class="ar">وَصلة</span></a>
-  <span>من الفكرة إلى منتج شغّال</span>
-  <a class="wa-link" id="numLink" href="#" target="_blank" rel="noopener">واتساب <span dir="ltr" id="numTxt"></span></a>
+  <span data-en="From idea to working product">من الفكرة إلى منتج شغّال</span>
+  <a class="wa-link" id="numLink" href="#" target="_blank" rel="noopener"><span data-en="WhatsApp">واتساب</span>&nbsp;<span dir="ltr" id="numTxt"></span></a>
   <span>© <span id="yr"></span></span>
 </div></footer>
 
 <div id="cartWrap">
   <div class="scrim" id="scrim"></div>
   <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="ct">
-    <div class="dh"><h2 id="ct">السلة</h2><button class="x" id="cartClose" type="button" aria-label="سكّر السلة">×</button></div>
+    <div class="dh"><h2 id="ct" data-en="Your cart">السلة</h2><button class="x" id="cartClose" type="button" aria-label="سكّر السلة" data-en-label="Close cart">×</button></div>
     <div class="db">
       <div id="items"></div>
       <form id="f" novalidate>
-        <label for="name">الاسم<input id="name" autocomplete="name"></label>
-        <label for="phone">رقم التلفون<input id="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" style="text-align:right" placeholder="07XXXXXXXX"></label>
-        <label for="det">عن مشروعك (اختياري)<textarea id="det" placeholder="شو بتشتغل، ومين زباينك، وأي تفاصيل بتساعدنا"></textarea></label>
-        <button class="pill dark" type="submit">أرسل الطلب على الواتساب</button>
+        <label for="name"><span data-en="Name">الاسم</span><input id="name" autocomplete="name"></label>
+        <label for="phone"><span data-en="Phone number">رقم التلفون</span><input id="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="07XXXXXXXX"></label>
+        <label for="det"><span data-en="About your project (optional)">عن مشروعك (اختياري)</span><textarea id="det" placeholder="شو بتشتغل، ومين زباينك، وأي تفاصيل بتساعدنا" data-en-placeholder="What you do, who your customers are, and anything else that helps"></textarea></label>
+        <button class="pill dark" type="submit" data-en="Send order on WhatsApp">أرسل الطلب على الواتساب</button>
         <div class="out" id="out" role="status"></div>
-        <p class="note">الدفع بعد ما نتفق: نص المبلغ عند البدء، والباقي عند التسليم.</p>
+        <p class="note" data-en="You pay after we agree: half at the start, the rest on delivery.">الدفع بعد ما نتفق: نص المبلغ عند البدء، والباقي عند التسليم.</p>
       </form>
     </div>
   </aside>
@@ -272,20 +299,31 @@ textarea{min-height:88px;resize:vertical}
 {
 const WA='962789821025';
 const P=[
- {id:'landing',g:'web',t:'صفحة هبوط',d:'صفحة واحدة لمنتج أو حملة، مع زر واتساب ونموذج تواصل.',p:150,u:'جاهزة خلال ٥ أيام'},
- {id:'company',g:'web',t:'موقع شركة',d:'لحد ٦ صفحات بالعربي والإنجليزي، وبتعدّل المحتوى بنفسك.',p:400,u:'جاهز خلال ١٠ أيام'},
- {id:'store',g:'web',t:'متجر إلكتروني',d:'منتجات وسلة وطلبات، ولوحة تحكم للطلبات والمخزون.',p:750,u:'جاهز خلال ٣ أسابيع'},
- {id:'app',g:'apps',t:'تطبيق موبايل',d:'تطبيق لأندرويد وآيفون، مع التصميم والرفع على المتاجر.',p:1400,u:'من ٤ لـ ٦ أسابيع'},
- {id:'appfix',g:'apps',t:'تطوير تطبيق موجود',d:'إصلاح أخطاء أو إضافة ميزات لتطبيق شغّال عندك.',p:180,u:'حسب حجم الشغل'},
- {id:'system',g:'sys',t:'نظام إدارة',d:'اشتراكات، حجوزات أو مخزون، مع صلاحيات للموظفين وتقارير.',p:1100,u:'حسب حجم النظام'},
- {id:'auto',g:'sys',t:'أتمتة شغل متكرر',d:'ربط جداول وأنظمة، ورسائل وتقارير بتطلع لحالها.',p:130,u:'جاهزة خلال ٣ أيام'},
- {id:'brand',g:'design',t:'هوية بصرية',d:'لوجو وألوان وخطوط، وملفات جاهزة لكل استخدام.',p:150,u:'جاهزة خلال ٥ أيام'},
- {id:'ui',g:'design',t:'تصميم واجهات',d:'تصميم شاشات موقع أو تطبيق على Figma، لحد ١٠ شاشات.',p:250,u:'جاهز خلال أسبوع'},
- {id:'care',g:'care',t:'صيانة واستضافة شهرية',d:'استضافة ودومين، نسخ احتياطي، تحديثات أمان، وتعديلات صغيرة لما تحتاجها.',p:30,m:1,u:'اشتراك شهري، بتلغيه وقت ما بدك'},
- {id:'social',g:'design',t:'تصاميم سوشال ميديا',d:'١٠ تصاميم بمقاس البوست والستوري.',p:50,u:'جاهزة خلال ٣ أيام'}
+ {id:'landing',g:'web',t:['صفحة هبوط','Landing page'],d:['صفحة واحدة لمنتج أو حملة، مع زر واتساب ونموذج تواصل.','A single page for a product or campaign, with a WhatsApp button and a contact form.'],p:150,u:['جاهزة خلال ٥ أيام','Ready in 5 days']},
+ {id:'company',g:'web',t:['موقع شركة','Company website'],d:['لحد ٦ صفحات بالعربي والإنجليزي، وبتعدّل المحتوى بنفسك.','Up to 6 pages in Arabic and English, and you can edit the content yourself.'],p:400,u:['جاهز خلال ١٠ أيام','Ready in 10 days']},
+ {id:'store',g:'web',t:['متجر إلكتروني','Online store'],d:['منتجات وسلة وطلبات، ولوحة تحكم للطلبات والمخزون.','Products, cart and orders, with a dashboard for orders and stock.'],p:750,u:['جاهز خلال ٣ أسابيع','Ready in 3 weeks']},
+ {id:'app',g:'apps',t:['تطبيق موبايل','Mobile app'],d:['تطبيق لأندرويد وآيفون، مع التصميم والرفع على المتاجر.','An app for Android and iPhone, including design and publishing to the stores.'],p:1400,u:['من ٤ لـ ٦ أسابيع','4 to 6 weeks']},
+ {id:'appfix',g:'apps',t:['تطوير تطبيق موجود','Improve an existing app'],d:['إصلاح أخطاء أو إضافة ميزات لتطبيق شغّال عندك.','Bug fixes or new features for an app you already have.'],p:180,u:['حسب حجم الشغل','Depends on the work']},
+ {id:'system',g:'sys',t:['نظام إدارة','Management system'],d:['اشتراكات، حجوزات أو مخزون، مع صلاحيات للموظفين وتقارير.','Subscriptions, bookings or stock, with staff permissions and reports.'],p:1100,u:['حسب حجم النظام','Depends on the system size']},
+ {id:'auto',g:'sys',t:['أتمتة شغل متكرر','Automate repetitive work'],d:['ربط جداول وأنظمة، ورسائل وتقارير بتطلع لحالها.','Connected sheets and systems, with messages and reports that go out on their own.'],p:130,u:['جاهزة خلال ٣ أيام','Ready in 3 days']},
+ {id:'brand',g:'design',t:['هوية بصرية','Brand identity'],d:['لوجو وألوان وخطوط، وملفات جاهزة لكل استخدام.','Logo, colors and fonts, with files ready for every use.'],p:150,u:['جاهزة خلال ٥ أيام','Ready in 5 days']},
+ {id:'ui',g:'design',t:['تصميم واجهات','Interface design'],d:['تصميم شاشات موقع أو تطبيق على Figma، لحد ١٠ شاشات.','Website or app screens designed in Figma, up to 10 screens.'],p:250,u:['جاهز خلال أسبوع','Ready in a week']},
+ {id:'care',g:'care',t:['صيانة واستضافة شهرية','Monthly care and hosting'],d:['استضافة ودومين، نسخ احتياطي، تحديثات أمان، وتعديلات صغيرة لما تحتاجها.','Hosting and domain, backups, security updates, and small edits when you need them.'],p:30,m:1,u:['اشتراك شهري، بتلغيه وقت ما بدك','Monthly plan, cancel any time']},
+ {id:'social',g:'design',t:['تصاميم سوشال ميديا','Social media designs'],d:['١٠ تصاميم بمقاس البوست والستوري.','10 designs sized for posts and stories.'],p:50,u:['جاهزة خلال ٣ أيام','Ready in 3 days']}
 ];
-const G={web:['مواقع','للبيع والتعريف بشغلك'],apps:['تطبيقات','أندرويد وآيفون'],sys:['أنظمة وأتمتة','لترتيب شغل محلك أو شركتك'],design:['تصميم','هويتك وشكلك قدام الناس'],care:['بعد التسليم','عشان يضل موقعك شغّال']};
-const HERO=[['store','متجر'],['company','موقع'],['app','تطبيق'],['system','نظام'],['brand','هوية']];
+const G={web:[['مواقع','للبيع والتعريف بشغلك'],['Websites','To sell and show your work']],apps:[['تطبيقات','أندرويد وآيفون'],['Apps','Android and iPhone']],sys:[['أنظمة وأتمتة','لترتيب شغل محلك أو شركتك'],['Systems and automation','To organize your shop or company']],design:[['تصميم','هويتك وشكلك قدام الناس'],['Design','How people see your brand']],care:[['بعد التسليم','عشان يضل موقعك شغّال'],['After delivery','To keep your site running']]};
+const HERO=[['store',['متجر','Store']],['company',['موقع','Website']],['app',['تطبيق','App']],['system',['نظام','System']],['brand',['هوية','Brand']]];
+/* every text pair is [Arabic, English]; tx picks the current one */
+let en=document.documentElement.lang==='en';
+const tx=a=>a[en?1:0];
+const UI={from:['يبدأ من ','from '],month:['بالشهر','per month'],inCart:['بالسلة، اضغط لتشيلها','In your cart, tap to remove'],add:['أضف للسلة','Add to cart'],
+ addA:['أضف','Add'],rmA:['شيل','Remove'],rm:['شيلها','Remove'],empty:['السلة فاضية. اختار خدمة من القائمة وبتظهر هون.','Your cart is empty. Pick a service from the list and it will show up here.'],
+ total:['المجموع المبدئي','Estimated total'],monthly:['وبالشهر: ','Plus monthly: '],added:['انضافت للسلة','Added to cart'],removed:['انشالت من السلة','Removed from cart'],
+ miss:['اكتب اسمك ورقم تلفونك عشان نقدر نرجعلك.','Enter your name and phone number so we can get back to you.'],
+ ready:['الطلب جاهز. افتح الواتساب واضغط إرسال:','Your order is ready. Open WhatsApp and press send:'],openWa:['افتح الواتساب','Open WhatsApp'],
+ order:['طلب جديد من موقع وصلة','New order from the Wasla website'],name:['الاسم','Name'],phone:['التلفون','Phone'],about:['عن المشروع','About the project'],
+ idea:['مرحبا وصلة، عندي فكرة مشروع وبدي أحكيلكم عنها.','Hi Wasla, I have a project idea and would like to tell you about it.'],hi:['مرحبا وصلة','Hi Wasla'],
+ toLang:['Switch to English','التبديل إلى العربية'],title:['وصلة','Wasla']};
 
 /* preview drawings: each shape fades from sketch to finished; d = delay */
 const L='#c8f560',W='#f3f2ee',S='#262c36',M='#3a414d';
@@ -310,36 +348,36 @@ const save=()=>{try{localStorage.setItem('wasla-cart',JSON.stringify(cart))}catc
 const byId=id=>P.find(p=>p.id===id);
 /* \u2066..\u2069 keeps the $ before the number inside Arabic text */
 const usd=n=>'\u2066$'+n.toLocaleString('en-US')+'\u2069';
-const prc=p=>`<small>يبدأ من </small>${usd(p.p)}${p.m?' <small>بالشهر</small>':''}`;
-const ptxt=p=>`يبدأ من ${usd(p.p)}${p.m?' بالشهر':''}`;
+const prc=p=>`<small>${tx(UI.from)}</small>${usd(p.p)}${p.m?` <small>${tx(UI.month)}</small>`:''}`;
+const ptxt=p=>`${tx(UI.from)}${usd(p.p)}${p.m?' '+tx(UI.month):''}`;
 const plus='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 
 function hero(run){
- $('chips').innerHTML=HERO.map(([id,t])=>`<button type="button" data-h="${id}" aria-pressed="${id===cur}">${t}</button>`).join('');
+ $('chips').innerHTML=HERO.map(([id,t])=>`<button type="button" data-h="${id}" aria-pressed="${id===cur}">${tx(t)}</button>`).join('');
  const p=byId(cur),on=cart.includes(cur);
- $('mT').textContent=p.t;$('mS').textContent=p.u;$('mP').innerHTML=prc(p);
- $('mA').textContent=on?'بالسلة، اضغط لتشيلها':'أضف للسلة';$('mA').classList.toggle('in-cart',on);
+ $('mT').textContent=tx(p.t);$('mS').textContent=tx(p.u);$('mP').innerHTML=prc(p);
+ $('mA').textContent=tx(on?UI.inCart:UI.add);$('mA').classList.toggle('in-cart',on);
  if(run){const st=$('stage');
   $('view').innerHTML=V[cur]+`<circle class="pen" r="7" fill="${L}" cx="-20" cy="-20"/>`;
   if(!RM){const pen=$('view').querySelector('.pen');pen.animate([{cx:60,cy:330,r:7},{cx:200,cy:120,r:9,offset:.35},{cx:380,cy:240,r:9,offset:.7},{cx:500,cy:40,r:0}],{duration:1500,delay:380,easing:'cubic-bezier(.5,0,.3,1)',fill:'forwards'})}
   st.classList.add('sketch');void st.offsetWidth;setTimeout(()=>st.classList.remove('sketch'),380)}
 }
 function list(){
- $('groups').innerHTML=Object.entries(G).map(([g,[t,s]])=>`<div class="g"><h3>${t}<span>${s}</span></h3>${P.filter(p=>p.g===g).map(p=>{const on=cart.includes(p.id);return `<div class="item"><b>${p.t}</b><p>${p.d}</p><span class="u">${p.u}</span><span class="pr">${prc(p)}</span><button class="add" type="button" data-a="${p.id}" aria-pressed="${on}" aria-label="${on?'شيل':'أضف'} ${p.t}">${plus}</button></div>`}).join('')}</div>`).join('');
+ $('groups').innerHTML=Object.entries(G).map(([g,v])=>{const [t,s]=tx(v);return `<div class="g"><h3>${t}<span>${s}</span></h3>${P.filter(p=>p.g===g).map(p=>{const on=cart.includes(p.id);return `<div class="item"><b>${tx(p.t)}</b><p>${tx(p.d)}</p><span class="u">${tx(p.u)}</span><span class="pr">${prc(p)}</span><button class="add" type="button" data-a="${p.id}" aria-pressed="${on}" aria-label="${tx(on?UI.rmA:UI.addA)} ${tx(p.t)}">${plus}</button></div>`}).join('')}</div>`}).join('');
 }
 function cartUI(){
  $('count').textContent=cart.length;
  const it=cart.map(byId);$('f').hidden=!it.length;
- if(!it.length){$('items').innerHTML='<p class="empty">السلة فاضية. اختار خدمة من القائمة وبتظهر هون.</p>';return}
+ if(!it.length){$('items').innerHTML=`<p class="empty">${tx(UI.empty)}</p>`;return}
  const once=it.filter(p=>!p.m),mon=it.filter(p=>p.m),s=once.reduce((a,p)=>a+p.p,0);
- $('items').innerHTML=it.map(p=>`<div class="it"><div>${p.t}<small>${ptxt(p)}</small></div><button type="button" data-r="${p.id}">شيلها</button></div>`).join('')+(once.length?`<div class="tot"><span>المجموع المبدئي</span><span>يبدأ من ${usd(s)}</span></div>`:'')+(mon.length?`<p class="note" style="margin-bottom:16px">وبالشهر: ${mon.map(ptxt).join(' + ')}</p>`:'');
+ $('items').innerHTML=it.map(p=>`<div class="it"><div>${tx(p.t)}<small>${ptxt(p)}</small></div><button type="button" data-r="${p.id}">${tx(UI.rm)}</button></div>`).join('')+(once.length?`<div class="tot"><span>${tx(UI.total)}</span><span>${tx(UI.from)}${usd(s)}</span></div>`:'')+(mon.length?`<p class="note" style="margin-bottom:16px">${tx(UI.monthly)}${mon.map(ptxt).join(' + ')}</p>`:'');
 }
 const all=()=>{hero(false);list();cartUI()};
 let tt;const toast=t=>{const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),1800)};
 const fly=from=>{if(RM||!from)return;const a=from.getBoundingClientRect(),b=$('count').getBoundingClientRect();const d=document.createElement('div');d.className='flyer';document.body.append(d);
  const x0=a.left+a.width/2,y0=a.top+a.height/2,x1=b.left+b.width/2,y1=b.top+b.height/2,mx=(x0+x1)/2,my=Math.min(y0,y1)-120;
  d.animate([{left:x0+'px',top:y0+'px',transform:'scale(1)'},{left:mx+'px',top:my+'px',transform:'scale(1.3)',offset:.45},{left:x1+'px',top:y1+'px',transform:'scale(.4)'}],{duration:750,easing:'cubic-bezier(.5,0,.4,1)'}).onfinish=()=>{d.remove();const c=$('count');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}};
-const toggle=(id,src)=>{const on=cart.includes(id);if(!on)fly(src);cart=on?cart.filter(x=>x!==id):[...cart,id];save();all();toast(on?'انشالت من السلة':'انضافت للسلة')};
+const toggle=(id,src)=>{const on=cart.includes(id);if(!on)fly(src);cart=on?cart.filter(x=>x!==id):[...cart,id];save();all();toast(tx(on?UI.removed:UI.added))};
 const open=v=>{$('cartWrap').classList.toggle('open',v);if(v)$('cartClose').focus()};
 
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b&&b.dataset.h!==cur){cur=b.dataset.h;hero(true)}});
@@ -352,26 +390,26 @@ $('scrim').addEventListener('click',()=>open(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')open(false)});
 
 /* process: four stops on the logo curve, hollow at the start, filled at the end */
-const ST=[['بتختار','خدمة من القائمة، أو بتحكيلنا فكرتك.'],['منتفق','على خطة وسعر ومدة مكتوبة، وبتدفع نص المبلغ.'],['منشتغل','وبتشوف نسخة كل أسبوع وتعطينا ملاحظاتك.'],['منسلّم','منتج منشور وشغّال، مع كل الملفات وشهر دعم.']];
-$('steps').innerHTML=ST.map(([t,d])=>`<div><i class="k"></i><h3>${t}</h3><p>${d}</p></div>`).join('');
+const ST=[[['بتختار','خدمة من القائمة، أو بتحكيلنا فكرتك.'],['You choose','A service from the list, or you tell us your idea.']],[['منتفق','على خطة وسعر ومدة مكتوبة، وبتدفع نص المبلغ.'],['We agree','On a written plan, price and timeline, and you pay half.']],[['منشتغل','وبتشوف نسخة كل أسبوع وتعطينا ملاحظاتك.'],['We build','You see a new version every week and give us your notes.']],[['منسلّم','منتج منشور وشغّال، مع كل الملفات وشهر دعم.'],['We deliver','A live, working product with all the files and a month of support.']]];
+$('steps').innerHTML=ST.map(()=>'<div><i class="k"></i><h3></h3><p></p></div>').join('');
 const trk=document.querySelector('.track svg:nth-of-type(2)');
 const pts=[[985,96],[660,52],[340,42],[15,24]];
 trk.innerHTML=pts.map(([x,y],i)=>i<3?`<ellipse cx="${x}" cy="${y}" rx="9" ry="9" style="fill:var(--paper);stroke:var(--olive)" stroke-width="5" vector-effect="non-scaling-stroke"/>`:`<ellipse cx="${x}" cy="${y}" rx="12" ry="12" style="fill:var(--olive)"/>`).join('');
 const fix=()=>{const w=trk.clientWidth||1000,sx=w/1000;trk.querySelectorAll('ellipse').forEach(e=>{const R=+e.getAttribute('ry');e.setAttribute('rx',R/sx)})};
 const ro=new ResizeObserver(fix);ro.observe(trk);
 
-$('qa').innerHTML=[
- ['كيف بدفع؟','نص المبلغ عند البدء، والنص الثاني عند التسليم. بنقبل CliQ أو تحويل بنكي أو كاش.'],
- ['ليش الأسعار مكتوب قبلها "يبدأ من"؟','لأن السعر بيعتمد على حجم المشروع. بنعطيك السعر النهائي مكتوب قبل ما نبدأ.'],
- ['بقدر أطلب تعديلات؟','كل خدمة فيها جولتين تعديلات، وأي تعديل زيادة منتفق على سعره قبل.'],
- ['مين بيملك الكود والملفات؟','انت. بعد الدفع الكامل بتستلم كل الملفات والكود والحسابات باسمك.'],
- ['شو بصير بعد التسليم؟','أول شهر دعم مجاني لأي مشكلة تقنية. بعدها إذا بدك، في اشتراك صيانة واستضافة بيبدأ من '+usd(byId('care').p)+' بالشهر.']
-].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+const care=usd(byId('care').p);
+const QA=[
+ [['كيف بدفع؟','نص المبلغ عند البدء، والنص الثاني عند التسليم. بنقبل CliQ أو تحويل بنكي أو كاش.'],['How do I pay?','Half at the start and half on delivery. We accept CliQ, bank transfer or cash.']],
+ [['ليش الأسعار مكتوب قبلها "يبدأ من"؟','لأن السعر بيعتمد على حجم المشروع. بنعطيك السعر النهائي مكتوب قبل ما نبدأ.'],['Why do prices say "from"?','Because the price depends on the size of the project. You get the final price in writing before we start.']],
+ [['بقدر أطلب تعديلات؟','كل خدمة فيها جولتين تعديلات، وأي تعديل زيادة منتفق على سعره قبل.'],['Can I ask for changes?','Every service includes two rounds of changes. We agree on the price of anything extra beforehand.']],
+ [['مين بيملك الكود والملفات؟','انت. بعد الدفع الكامل بتستلم كل الملفات والكود والحسابات باسمك.'],['Who owns the code and files?','You do. After full payment you receive all the files, code and accounts in your name.']],
+ [['شو بصير بعد التسليم؟','أول شهر دعم مجاني لأي مشكلة تقنية. بعدها إذا بدك، في اشتراك صيانة واستضافة بيبدأ من '+care+' بالشهر.'],['What happens after delivery?','The first month of support is free for any technical problem. After that, there is an optional care and hosting plan from '+care+' per month.']]
+];
+$('qa').innerHTML=QA.map(()=>'<details><summary></summary><p></p></details>').join('');
 
 const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-$('ideaBtn').href=wa('مرحبا وصلة، عندي فكرة مشروع وبدي أحكيلكم عنها.');
 $('numTxt').textContent='+962 '+WA.slice(3);
-$('numLink').href=wa('مرحبا وصلة');
 $('yr').textContent=new Date().getFullYear();
 try{const s=JSON.parse(localStorage.getItem('wasla-me')||'{}');if(s.name)$('name').value=s.name;if(s.phone)$('phone').value=s.phone}catch(e){}
 $('f').addEventListener('submit',e=>{
@@ -379,15 +417,37 @@ $('f').addEventListener('submit',e=>{
  const v={name:$('name').value.trim(),phone:$('phone').value.trim(),det:$('det').value.trim()};
  const miss=['name','phone'].filter(k=>!v[k]);
  ['name','phone'].forEach(k=>$(k).style.borderColor=miss.includes(k)?'#c0392b':'');
- if(miss.length){out.textContent='اكتب اسمك ورقم تلفونك عشان نقدر نرجعلك.';$(miss[0]).focus();return}
+ if(miss.length){out.textContent=tx(UI.miss);$(miss[0]).focus();return}
  try{localStorage.setItem('wasla-me',JSON.stringify({name:v.name,phone:v.phone}))}catch(e){}
- const msg=`طلب جديد من موقع وصلة\n\n${cart.map(byId).map(p=>`- ${p.t} (${ptxt(p)})`).join('\n')}\n\nالاسم: ${v.name}\nالتلفون: ${v.phone}`+(v.det?`\nعن المشروع: ${v.det}`:'');
- const p=document.createElement('p');p.style.marginBottom='6px';p.textContent='الطلب جاهز. افتح الواتساب واضغط إرسال:';
- const a=document.createElement('a');a.href=wa(msg);a.target='_blank';a.rel='noopener';a.textContent='افتح الواتساب';
+ const msg=`${tx(UI.order)}\n\n${cart.map(byId).map(p=>`- ${tx(p.t)} (${ptxt(p)})`).join('\n')}\n\n${tx(UI.name)}: ${v.name}\n${tx(UI.phone)}: ${v.phone}`+(v.det?`\n${tx(UI.about)}: ${v.det}`:'');
+ const p=document.createElement('p');p.style.marginBottom='6px';p.textContent=tx(UI.ready);
+ const a=document.createElement('a');a.href=wa(msg);a.target='_blank';a.rel='noopener';a.textContent=tx(UI.openWa);
  out.append(p,a);
 });
-$('h1').innerHTML=$('h1').textContent.split(' ').map((w,i)=>`<span class="wd" style="--i:${i}">${w}</span>`).join(' ');
-all();hero(true);
+/* language: Arabic is the text in the page, English sits next to it in data-en */
+const EA=[['data-en','textContent'],['data-en-label','ariaLabel'],['data-en-placeholder','placeholder']]
+ .flatMap(([at,prop])=>[...document.querySelectorAll(`[${at}]`)].map(el=>({el,prop,t:[el[prop],el.getAttribute(at)]})));
+function applyLang(){
+ const h=document.documentElement;h.lang=en?'en':'ar';h.dir=en?'ltr':'rtl';document.title=tx(UI.title);
+ EA.forEach(({el,prop,t})=>{el[prop]=tx(t)});
+ $('h1').innerHTML=$('h1').textContent.split(' ').map((w,i)=>`<span class="wd" style="--i:${i}">${w}</span>`).join(' ');
+ [...$('steps').children].forEach((el,i)=>{const [t,d]=tx(ST[i]);el.querySelector('h3').textContent=t;el.querySelector('p').textContent=d});
+ [...$('qa').children].forEach((el,i)=>{const [q,a]=tx(QA[i]);el.firstChild.textContent=q;el.lastChild.textContent=a});
+ $('ideaBtn').href=wa(tx(UI.idea));$('numLink').href=wa(tx(UI.hi));
+ $('lang').ariaLabel=tx(UI.toLang);$('lang').lang=en?'ar':'en';
+ $('out').textContent='';all();
+}
+$('lang').addEventListener('click',()=>{
+ en=!en;try{localStorage.setItem('wasla-lang',en?'en':'ar')}catch(e){}
+ const swap=()=>{
+  /* stay on the same section, since text heights differ between languages */
+  const sec=[...document.querySelectorAll('section')].find(s=>s.getBoundingClientRect().bottom>80),a=sec&&sec.getBoundingClientRect(),k=a&&(80-a.top)/a.height;
+  applyLang();tour();
+  if(sec&&scrollY>0){const b=sec.getBoundingClientRect();scrollBy({top:b.top+k*b.height-80,behavior:'instant'})}
+ };
+ if(!RM&&document.startViewTransition)document.startViewTransition(swap);else swap();
+});
+applyLang();hero(true);
 /* auto-tour of the hero until the visitor picks something */
 const T=4800,stage=$('stage'),pickEl=document.querySelector('.hero .in');let auto=!RM,vis=true,timer;
 pickEl.style.setProperty('--t',T+'ms');
