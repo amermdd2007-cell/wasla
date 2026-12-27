@@ -44,9 +44,10 @@ header .in{display:flex;align-items:center;gap:32px;height:72px}
 .logo .ar{font-weight:700;font-size:19px}
 nav{display:flex;gap:26px;margin-inline-start:auto;color:var(--slate);font-weight:500;font-size:15.5px}
 nav a:hover{color:var(--fg)}
-@media(max-width:760px){nav{display:none}}
+nav a{white-space:nowrap}
+@media(max-width:960px){nav{gap:18px}}@media(max-width:880px){nav{display:none}}
 .cartBtn{display:flex;align-items:center;gap:8px;min-height:44px;padding-block:0;padding-inline:16px 6px;border-radius:999px;background:var(--white);border:1px solid var(--rule);font-weight:600;font-size:15px}
-.mode,.lang{margin-inline-end:-20px}@media(max-width:760px){.lang{margin-inline-start:auto}}
+.mode,.lang{margin-inline-end:-20px}@media(max-width:880px){.lang{margin-inline-start:auto}}
 /* language switch: the lime thumb slides, then the header parts glide to their mirrored places */
 .lang{direction:ltr;position:relative;flex:none;display:grid;grid-template-columns:1fr 1fr;place-items:center;width:80px;height:44px;padding:0 4px;border-radius:999px;border:1px solid var(--rule);background:var(--white);color:var(--slate);font-weight:600;font-size:14px;line-height:1}
 .lang span{position:relative;transition:color .3s}
@@ -151,6 +152,23 @@ h2{font-size:clamp(32px,4.2vw,56px);letter-spacing:-.005em}
 .add[aria-pressed=true]{background:var(--solid);color:var(--onSolid)}
 .add[aria-pressed=true] svg{transform:rotate(45deg)}
 .fine{color:var(--slate);font-size:14px;margin-top:36px}
+/* ready-made systems: pick a business, see its real screen */
+.ready{padding-block:clamp(56px,8vw,112px) 0}
+.ready .chips{margin-bottom:clamp(20px,2.4vw,32px)}
+.rd{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(28px,4vw,64px);align-items:center}
+.rd h3{font-size:clamp(26px,2.6vw,36px)}
+.rd .lead{color:var(--slate);margin-top:10px}
+.rd ul{list-style:none;margin:24px 0 28px;padding:0}
+.rd li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--rule);line-height:1.6}
+.rd li svg{margin-top:4px;color:var(--olive)}
+.rd .pill{position:relative}
+.rd .note{margin-top:12px}
+.shot{background:var(--ink);border-radius:clamp(24px,3.4vw,48px);padding:clamp(10px,1.8vw,24px);box-shadow:inset 0 0 0 1px var(--edge)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:8/5;border-radius:clamp(14px,1.8vw,26px);background:#eff2f5}
+.swap{animation:fade .45s cubic-bezier(.2,.7,.2,1) both}
+.ready .fine{margin-top:28px}.ready .fine a{color:var(--fg);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.rd{grid-template-columns:minmax(0,1fr)}.shot{order:-1}}
+@media(max-width:600px){.shot img{aspect-ratio:31/28}.rd .pill{width:100%}}
 /* process along the logo curve */
 .proc{padding-block:clamp(56px,8vw,112px)}
 .track{position:relative;margin-top:clamp(28px,4vw,48px)}
@@ -217,7 +235,7 @@ textarea{min-height:88px;resize:vertical}
     <svg width="36" height="36" viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="52" fill="#0E1116"/><path d="M58 138 C 58 70, 142 130, 142 62" fill="none" stroke="#C8F560" stroke-width="16" stroke-linecap="round"/><circle cx="58" cy="138" r="21" fill="#0E1116" stroke="#C8F560" stroke-width="14"/><circle cx="142" cy="62" r="28" fill="#C8F560"/></svg>
     <span class="word">wasla.</span><span class="ar">وَصلة</span>
   </a>
-  <nav aria-label="أقسام الموقع" data-en-label="Site sections"><a href="#services" data-en="Services">الخدمات</a><a href="#process" data-en="How we work">طريقة العمل</a><a href="#idea" data-en="Custom project">مشروع خاص</a><a href="#faq" data-en="FAQ">أسئلة</a></nav>
+  <nav aria-label="أقسام الموقع" data-en-label="Site sections"><a href="#services" data-en="Services">الخدمات</a><a href="#ready" data-en="Ready-made systems">أنظمة جاهزة</a><a href="#process" data-en="How we work">طريقة العمل</a><a href="#idea" data-en="Custom project">مشروع خاص</a><a href="#faq" data-en="FAQ">أسئلة</a></nav>
   <button class="lang" id="lang" type="button" aria-label="Switch to English"><i></i><span lang="en">EN</span><span lang="ar">ع</span></button>
   <button class="mode" id="mode" type="button" aria-label="التبديل بين الوضع الفاتح والوضع الداكن" data-en-label="Switch between light and dark mode"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   <button class="cartBtn" id="cartOpen" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1"/></svg><span data-en="Cart">السلة</span> <em id="count">0</em></button>
@@ -249,6 +267,25 @@ textarea{min-height:88px;resize:vertical}
   </div>
   <div class="groups" id="groups"></div>
   <p class="fine" data-en="Prices are in US dollars and are starting prices. You get the final price in writing before we start.">الأسعار بالدولار الأمريكي، وهي أسعار مبدئية. تستلم السعر النهائي مكتوبًا قبل أن نبدأ.</p>
+</div></section>
+
+<section class="ready w" id="ready"><div class="in">
+  <div class="ch">
+    <h2 data-en="Ready-made systems">أنظمة جاهزة</h2>
+    <p data-en="Finished programs for Windows that work without internet and keep your data on your own computer. Try the one for your business free for 7 days.">برامج مكتملة لأجهزة ويندوز، تعمل من دون إنترنت وتبقى بياناتك على جهازك. جرّب النظام المناسب لعملك ٧ أيام مجانًا.</p>
+  </div>
+  <div class="chips" id="rChips" role="group" aria-label="نوع العمل" data-en-label="Type of business"></div>
+  <div class="rd">
+    <div id="rInfo" aria-live="polite">
+      <h3 id="rT"></h3>
+      <p class="lead" id="rD"></p>
+      <ul id="rF"></ul>
+      <a class="pill dark" id="rBtn" href="#" target="_blank" rel="noopener" data-en="Try it free for 7 days">جرّبه ٧ أيام مجانًا</a>
+      <p class="note" data-en="The button opens WhatsApp. Ask us there about the price or anything else.">يفتح الزر واتساب، ويمكنك أن تسألنا هناك عن السعر وأي تفاصيل أخرى.</p>
+    </div>
+    <div class="shot"><picture><source id="rM" media="(max-width:600px)"><img id="rI" width="1600" height="1000" loading="lazy" decoding="async"></picture></div>
+  </div>
+  <p class="fine"><span data-en="Names and numbers in the pictures are sample data. The screens are in Arabic, and the two clinic systems also work in English.">الأسماء والأرقام في الصور تجريبية.</span> <span data-en="Need a system built around the way you work?">تحتاج نظامًا مصمّمًا على طريقة عملك؟</span> <a href="#services" data-en="See custom systems">اطّلع على الأنظمة حسب الطلب</a></p>
 </div></section>
 
 <section class="proc w" id="process"><div class="in">
@@ -313,12 +350,20 @@ const P=[
  {id:'store',g:'web',t:['متجر إلكتروني','Online store'],d:['منتجات وسلة وطلبات، ولوحة تحكم للطلبات والمخزون.','Products, cart and orders, with a dashboard for orders and stock.'],p:750,u:['جاهز خلال ٣ أسابيع','Ready in 3 weeks']},
  {id:'app',g:'apps',t:['تطبيق هاتف','Mobile app'],d:['تطبيق لأندرويد وآيفون، مع التصميم والنشر على المتاجر.','An app for Android and iPhone, including design and publishing to the stores.'],p:1400,u:['من ٤ إلى ٦ أسابيع','4 to 6 weeks']},
  {id:'appfix',g:'apps',t:['تطوير تطبيق قائم','Improve an existing app'],d:['إصلاح أخطاء أو إضافة ميزات لتطبيق لديك.','Bug fixes or new features for an app you already have.'],p:180,u:['حسب حجم العمل','Depends on the work']},
- {id:'system',g:'sys',t:['نظام إدارة','Management system'],d:['اشتراكات، حجوزات أو مخزون، مع صلاحيات للموظفين وتقارير.','Subscriptions, bookings or stock, with staff permissions and reports.'],p:1100,u:['حسب حجم النظام','Depends on the system size']},
+ {id:'system',g:'sys',t:['نظام إدارة حسب الطلب','Custom management system'],d:['اشتراكات، حجوزات أو مخزون، مع صلاحيات للموظفين وتقارير.','Subscriptions, bookings or stock, with staff permissions and reports.'],p:1100,u:['حسب حجم النظام','Depends on the system size']},
  {id:'auto',g:'sys',t:['أتمتة المهام المتكررة','Automate repetitive work'],d:['ربط جداول وأنظمة، مع رسائل وتقارير تُرسل تلقائيًا.','Connected sheets and systems, with messages and reports that go out on their own.'],p:130,u:['جاهزة خلال ٣ أيام','Ready in 3 days']},
  {id:'brand',g:'design',t:['هوية بصرية','Brand identity'],d:['شعار وألوان وخطوط، وملفات جاهزة لكل استخدام.','Logo, colors and fonts, with files ready for every use.'],p:150,u:['جاهزة خلال ٥ أيام','Ready in 5 days']},
  {id:'ui',g:'design',t:['تصميم واجهات','Interface design'],d:['تصميم شاشات موقع أو تطبيق على Figma، حتى ١٠ شاشات.','Website or app screens designed in Figma, up to 10 screens.'],p:250,u:['جاهز خلال أسبوع','Ready in a week']},
  {id:'care',g:'care',t:['صيانة واستضافة شهرية','Monthly care and hosting'],d:['استضافة ونطاق، ونسخ احتياطي، وتحديثات أمان، وتعديلات صغيرة عند الحاجة.','Hosting and domain, backups, security updates, and small edits when you need them.'],p:30,m:1,u:['اشتراك شهري، يمكنك إلغاؤه في أي وقت','Monthly plan, cancel any time']},
  {id:'social',g:'design',t:['تصاميم لوسائل التواصل','Social media designs'],d:['١٠ تصاميم بمقاسات المنشورات والقصص.','10 designs sized for posts and stories.'],p:50,u:['جاهزة خلال ٣ أيام','Ready in 3 days']}
+];
+/* ready-made systems: n = name, d = one line, f = features. Pictures: assets/systems/<id>.webp, and <id>-m.webp for phones */
+const R=[
+ {id:'gym',c:['نادٍ رياضي','Gym'],n:['نظام إدارة النادي الرياضي','Gym management system'],d:['تعرف من اشتراكه فعّال، ومن اقترب موعد انتهائه، ومن عليه دين.','See whose membership is active, who is about to expire and who owes you.'],f:[['تسجيل الدخول بالبطاقة، وتظهر حالة العضو فورًا','Card check-in that shows the member\'s status right away'],['رسالة واتساب جاهزة لكل عضو اقترب انتهاء اشتراكه','A ready WhatsApp message for every member about to expire'],['بطاقة تقدّم لكل عضو يمكنه مشاركتها','A progress card each member can share'],['دخل الشهر والديون بالأسماء','Monthly income, and debts by name']]},
+ {id:'pos',c:['متجر','Shop'],n:['نظام نقاط البيع','Point of sale system'],d:['البيع والديون والمخزون في مكان واحد.','Sales, debts and stock in one place.'],f:[['بيع سريع باللمس أو بقارئ الباركود','Fast selling by touch or barcode reader'],['كل دين باسم صاحبه، مع رسالة تذكير جاهزة','Every debt under its owner\'s name, with a ready reminder'],['تنبيه قبل نفاد الأصناف، وطلبية جاهزة لكل مورّد','A warning before items run out, and a ready order for each supplier'],['صافي ربحك بعد تكلفة البضاعة والمصاريف','Your net profit after cost of goods and expenses']]},
+ {id:'repair',c:['محل صيانة','Repair shop'],n:['نظام محل الصيانة','Repair shop system'],d:['لكل جهاز رقم وحالة وموعد تسليم.','Every device has a number, a status and a due date.'],f:[['وصل استلام مطبوع بحالة الجهاز وشروطك','A printed receipt with the device\'s condition and your terms'],['تسجيل موافقة الزبون على السعر قبل بدء العمل','The customer\'s price approval, recorded before work starts'],['رسالة «جهازك جاهز» مع المبلغ المتبقي','A "your device is ready" message with the amount due'],['تُخصم القطع من المخزون تلقائيًا','Parts are taken off your stock automatically']]},
+ {id:'dental',c:['عيادة أسنان','Dental clinic'],n:['نظام عيادة الأسنان','Dental clinic system'],d:['متابعة كل مريض من الكشف الأول حتى آخر قسط.','Follow every patient from the first check-up to the last installment.'],f:[['مخطط أسنان لكل مريض بحالة كل سن وعلاجه','A tooth chart for each patient, with the state and treatment of every tooth'],['خطة علاج مصوّرة ترسلها إلى المريض','An illustrated treatment plan to send to the patient'],['متابعة أعمال المختبر: ما أُرسل وما تأخر وما وصل','Lab work tracking: what was sent, what is late and what came back'],['أقساط بمواعيدها، مع تذكير جاهز للمتأخر','Scheduled installments, with a ready reminder for late ones']]},
+ {id:'clinic',c:['عيادة عامة','General clinic'],n:['نظام العيادة العامة','General clinic system'],d:['الفحص والتشخيص والوصفة والحساب في صفحة واحدة.','Vitals, diagnosis, prescription and billing on one page.'],f:[['وصفة وإجازة مرضية مطبوعتان باسم عيادتك','Prescriptions and sick notes printed with your clinic\'s name'],['تذكير بمواعيد الغد عبر واتساب','WhatsApp reminders for tomorrow\'s appointments'],['قائمة بالمرضى الذين فاتتهم المراجعة','A list of patients who missed their follow-up'],['جهاز للطبيب وجهاز للاستقبال على الشبكة نفسها','One computer for the doctor and one for reception, on the same network']]}
 ];
 const G={web:[['مواقع','للبيع والتعريف بعملك'],['Websites','To sell and show your work']],apps:[['تطبيقات','أندرويد وآيفون'],['Apps','Android and iPhone']],sys:[['أنظمة وأتمتة','لتنظيم عمل متجرك أو شركتك'],['Systems and automation','To organize your shop or company']],design:[['تصميم','هويتك وصورتك أمام الناس'],['Design','How people see your brand']],care:[['بعد التسليم','ليبقى موقعك يعمل دائمًا'],['After delivery','To keep your site running']]};
 const HERO=[['store',['متجر','Store']],['company',['موقع','Website']],['app',['تطبيق','App']],['system',['نظام','System']],['brand',['هوية','Brand']]];
@@ -332,6 +377,7 @@ const UI={from:['يبدأ من ','from '],month:['شهريًا','per month'],inC
  ready:['طلبك مكتوب في واتساب، وما عليك سوى الضغط على إرسال. إذا لم يفتح تلقائيًا:','Your order is written in WhatsApp, just press send. If it did not open:'],openWa:['افتح واتساب من هنا','Open WhatsApp here'],
  order:['طلب جديد من موقع وصلة','New order from the Wasla website'],name:['الاسم','Name'],phone:['الهاتف','Phone'],about:['عن المشروع','About the project'],
  idea:['مرحبًا وصلة، لديّ فكرة مشروع وأودّ أن أحدّثكم عنها.','Hi Wasla, I have a project idea and would like to tell you about it.'],hi:['مرحبًا وصلة','Hi Wasla'],
+ tryIt:[['مرحبًا وصلة، أودّ تجربة ',' مجانًا لمدة ٧ أيام.'],['Hi Wasla, I would like to try the ',' free for 7 days.']],shot:['صورة من شاشة ','Screenshot of the '],
  toLang:['Switch to English','التبديل إلى العربية'],title:['وصلة','Wasla']};
 
 /* preview drawings: each shape fades from sketch to finished; d = delay */
@@ -373,6 +419,18 @@ function hero(run){
 }
 function list(){
  $('groups').innerHTML=Object.entries(G).map(([g,v])=>{const [t,s]=tx(v);return `<div class="g"><h3>${t}<span>${s}</span></h3>${P.filter(p=>p.g===g).map(p=>{const on=cart.includes(p.id);return `<div class="item"><b>${tx(p.t)}</b><p>${tx(p.d)}</p><span class="u">${tx(p.u)}</span><span class="pr">${prc(p)}</span><button class="add" type="button" data-a="${p.id}" aria-pressed="${on}" aria-label="${tx(on?UI.rmA:UI.addA)} ${tx(p.t)}">${plus}</button></div>`}).join('')}</div>`}).join('');
+}
+const tickI='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+let rCur='gym';
+function ready(){
+ const s=R.find(x=>x.id===rCur),[a,b]=tx(UI.tryIt);
+ $('rChips').innerHTML=R.map(x=>`<button type="button" data-s="${x.id}" aria-pressed="${x.id===rCur}">${tx(x.c)}</button>`).join('');
+ $('rT').textContent=tx(s.n);$('rD').textContent=tx(s.d);
+ $('rF').innerHTML=s.f.map(x=>`<li>${tickI}<span>${tx(x)}</span></li>`).join('');
+ $('rBtn').href=wa(a+tx(s.n)+b);
+ $('rI').alt=tx(UI.shot)+tx(s.n);
+ const src=`assets/systems/${s.id}`;
+ if($('rI').getAttribute('src')!==src+'.webp'){$('rM').srcset=src+'-m.webp';$('rI').src=src+'.webp'}
 }
 function cartUI(){
  $('count').textContent=cart.length;
@@ -440,7 +498,10 @@ function dove(btn,done){
  const d=document.createElement('div');d.className='dove';d.innerHTML=DOVE;document.body.append(d);
  d.animate(kf,{duration:900,delay:190,easing:'cubic-bezier(.35,.1,.7,.8)',fill:'both'}).onfinish=()=>{d.remove();flap.remove();flying=false;done()};
 }
-$('ideaBtn').addEventListener('click',e=>{if(RM||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const b=e.currentTarget;dove(b,()=>openWa(b.href))});
+['ideaBtn','rBtn'].forEach(id=>$(id).addEventListener('click',e=>{if(RM||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const b=e.currentTarget;dove(b,()=>openWa(b.href))}));
+$('rChips').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b||b.dataset.s===rCur)return;rCur=b.dataset.s;ready();
+ $('rChips').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+ [$('rInfo'),$('rI')].forEach(el=>{el.classList.remove('swap');void el.offsetWidth;el.classList.add('swap')})});
 $('numTxt').textContent='+962 '+WA.slice(3);
 $('yr').textContent=new Date().getFullYear();
 try{const s=JSON.parse(localStorage.getItem('wasla-me')||'{}');if(s.name)$('name').value=s.name;if(s.phone)$('phone').value=s.phone}catch(e){}
@@ -465,7 +526,7 @@ function applyLang(){
  $('h1').innerHTML=$('h1').textContent.split(' ').map((w,i)=>`<span class="wd" style="--i:${i}">${w}</span>`).join(' ');
  [...$('steps').children].forEach((el,i)=>{const [t,d]=tx(ST[i]);el.querySelector('h3').textContent=t;el.querySelector('p').textContent=d});
  [...$('qa').children].forEach((el,i)=>{const [q,a]=tx(QA[i]);el.firstChild.textContent=q;el.lastChild.textContent=a});
- $('ideaBtn').href=wa(tx(UI.idea));$('numLink').href=wa(tx(UI.hi));
+ ready();$('ideaBtn').href=wa(tx(UI.idea));$('numLink').href=wa(tx(UI.hi));
  $('lang').ariaLabel=tx(UI.toLang);$('lang').lang=en?'ar':'en';
  $('out').textContent='';all();
 }
