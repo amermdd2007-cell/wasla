@@ -5,7 +5,9 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{margin:0;background:var(--paper);color:var(--fg);font:400 17px/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
-body,header,.chips button{transition:background-color .35s,color .35s,border-color .35s}
+/* dark and light fade together, as on the home page */
+body,header,.chips button,.mode,.lang,.pill,.pic,.stage,.pics,.shot,.lead,.facts,.sh p,.story p,.cover p,.who p,.next,footer,.path,.num .in,.idea .in,.fix{transition:background-color .35s,color .35s,border-color .35s,box-shadow .35s}
+.dotl::before,.dotl::after{transition:background-color .35s,border-color .35s}
 h1,h2,h3{margin:0;line-height:1.2;font-weight:700;text-wrap:balance}
 p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
 a{color:inherit;text-decoration:none}img,video{display:block;max-width:100%}
@@ -27,6 +29,7 @@ header .in{display:flex;align-items:center;gap:12px;height:72px}
 nav{display:flex;gap:26px;margin-inline:auto 20px;color:var(--slate);font-weight:500;font-size:15.5px}
 nav a{white-space:nowrap}nav a:hover,nav [aria-current]{color:var(--fg)}nav [aria-current]{font-weight:700}
 .mode{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--white);display:grid;place-items:center;flex:none}
+.mode svg{transition:transform .5s cubic-bezier(.3,1.4,.5,1)}.mode:hover svg{transform:rotate(-25deg)}
 .mode .sun{display:none}:root[data-theme=dark] .mode .sun{display:block}:root[data-theme=dark] .mode .moon{display:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mode .sun{display:block}:root:not([data-theme=light]) .mode .moon{display:none}}
 .lang{direction:ltr;position:relative;flex:none;display:grid;grid-template-columns:1fr 1fr;place-items:center;width:80px;height:44px;padding:0 4px;border-radius:999px;border:1px solid var(--rule);background:var(--white);color:var(--slate);font-weight:600;font-size:14px;line-height:1}
@@ -38,6 +41,24 @@ nav a{white-space:nowrap}nav a:hover,nav [aria-current]{color:var(--fg)}nav [ari
 @media(max-width:960px){nav{margin-inline-end:4px}nav a:not([aria-current]):not(.keep){display:none}}
 @media(max-width:480px){header .logo .ar{display:none}header .in{gap:8px}nav{gap:14px;font-size:15px}nav [aria-current]{display:none}}
 @media(max-width:350px){header .logo .word{display:none}}
+
+/* language switch: the header parts glide to their mirrored places, the page comes up under them */
+header{view-transition-name:bar}header .logo{view-transition-name:logo}.lang{view-transition-name:lang}.mode{view-transition-name:mode}
+::view-transition-group(*){animation-duration:.5s;animation-timing-function:cubic-bezier(.6,0,.2,1)}
+::view-transition-old(root){animation:vtOut .18s ease-in both}
+::view-transition-new(root){animation:vtIn .36s .14s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vtOut{to{opacity:0}}
+@keyframes vtIn{from{opacity:0;transform:translateY(10px)}}
+
+/* carrier dove: leaves the WhatsApp buttons with the message in its beak */
+.pill .flap{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none}
+.pill .flap::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.28;clip-path:polygon(0 0,100% 0,50% 78%);transform-origin:top;animation:flap .42s cubic-bezier(.4,0,.2,1) both}
+@keyframes flap{0%{transform:scaleY(0)}55%,75%{transform:none;opacity:.28}100%{transform:none;opacity:0}}
+.dove{position:fixed;left:0;top:0;z-index:60;width:124px;height:100px;margin:-50px 0 0 -62px;pointer-events:none;will-change:transform}
+.dove svg{display:block;width:100%;height:100%;overflow:visible}
+.dove .wing{transform-origin:66px 52px;animation:wing .2s ease-in-out infinite alternate}
+.dove .wing.far{animation-delay:-.04s}
+@keyframes wing{from{transform:scaleY(1.08)}to{transform:scaleY(-.62) skewX(-8deg)}}
 
 /* index hero: the logo curve, from an empty dot (the idea) to a full one (the product), with the work hung on it */
 .hero{padding-block:clamp(24px,4vw,56px) clamp(48px,6vw,80px)}
