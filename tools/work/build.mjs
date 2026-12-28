@@ -16,6 +16,8 @@ const LOOK={
  'ieee-sight':{n:5,pics:['ieee-post-middle']},
  wasla:{n:7,pics:['wasla-site-hero']},
  sufra:{n:12,up:1,pics:['sufra-menu','sufra-item','sufra-cart','sufra-track','sufra-ready-phone']},
+ 'wasla-kitchen':{n:7,pics:['wasla-kitchen-designer']},
+ 'wasla-wood':{n:5,up:1,pics:['wasla-wood-phone-hero','wasla-wood-phone-works']},
  'bug-hunter-launch':{n:4,pics:['marketing-launch-post']},
  masar:{n:4,up:1,pics:['masar-rafeeq-dark','masar-home-light']},
  pocketdeck:{n:4,up:1,pics:['pocketdeck-monitor','pocketdeck-media']},
@@ -91,7 +93,7 @@ page({file:'index.html',cur:'page',share:'wasla-logo-dark-1280.webp',
  title:['أعمال وصلة','Work by Wasla'],
  desc:['أعمال وصلة: تطبيقات ومواقع وهويات بصرية ومنشورات وفيديوهات قصيرة، مع قصة كل مشروع من الفكرة إلى المنتج.','Work by Wasla: apps, websites, brands, posts and reels.'],
  body:`<section class="hero w"><div class="in">
-  <div class="top">${T('h1',['مشاريع بدأت بفكرة','Projects that began as an idea'])}${T('p',['عشرة مشاريع من التطبيقات والمواقع والهويات والفيديوهات. في كل صفحة: المشكلة، وما صنعناه، وما تغيّر بعده.','Ten projects: apps, websites, brands and videos. Each page shows the problem, what we made and what changed after.'],'class="lead"')}</div>
+  <div class="top">${T('h1',['مشاريع بدأت بفكرة','Projects that began as an idea'])}${T('p',['اثنا عشر مشروعًا من التطبيقات والمواقع والهويات والفيديوهات. في كل صفحة: المشكلة، وما صنعناه، وما تغيّر بعده.','Twelve projects: apps, websites, brands and videos. Each page shows the problem, what we made and what changed after.'],'class="lead"')}</div>
   <div class="path"><svg viewBox="0 0 1280 500" preserveAspectRatio="none" aria-hidden="true"><path class="c" pathLength="1" d="M1180 390 C 1080 90, 860 130, 640 270 S 260 450, 110 110" fill="none" stroke="#C8F560" stroke-width="16" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><i class="d0"></i><i class="d1"></i>${HUNG.map(([s,k,x,y,w],i)=>`<a href="${s}.html" ${lab(by(s).name)}class="h${i}" style="--i:${i};--x:${x}%;--y:${y}%;--s:${w}%;--d:${(.35+i*.22).toFixed(2)}s">${img(k,'(max-width:600px) 40vw, 310px',{...none,now:1})}</a>`).join('')}</div>
 </div></section>
 <section class="w" id="work"><div class="in">

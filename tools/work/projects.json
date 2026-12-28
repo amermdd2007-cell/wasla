@@ -767,9 +767,136 @@
      "items": ["sufra-cashier", "sufra-kitchen", "sufra-stock"]
     }
    ]
+  },
+  {
+   "slug": "wasla-kitchen",
+   "type": ["web"],
+   "name": ["موقع مطابخ مع مصمّم ⁦3D⁩", "Kitchens website with a 3D designer"],
+   "card": ["موقع تجريبي لمحل مطابخ، تصمّم فيه مطبخك ⁦3D⁩ وترسله على واتساب.", "A demo shop site where you design a kitchen in 3D and send it on WhatsApp."],
+   "desc": ["موقع تجريبي لمحل مطابخ خشب وألمنيوم: مصمّم مطابخ ⁦3D⁩، وخمسة مطابخ للاختيار، والطلب عبر واتساب.", "A demo website for a wood and aluminium kitchen shop: a 3D kitchen designer, five kitchens to pick from and orders by WhatsApp."],
+   "h1": ["موقع مطابخ مع مصمّم ⁦3D⁩", "A kitchens website with a 3D designer"],
+   "lead": ["موقع تجريبي صنعناه لمحلات تفصيل المطابخ من الخشب والألمنيوم. يصمّم الزائر مطبخه ⁦3D⁩، ويفتح خزائنه، ويرسل التصميم على واتساب.", "A demo website we made for shops that build wood and aluminium kitchens. Visitors design a kitchen in 3D, open its cupboards and send the design on WhatsApp."],
+   "facts": [
+    ["موقع تجريبي منشور", "Demo website, online"],
+    ["بالعربية", "In Arabic"],
+    ["المطبخ ⁦3D⁩ مبني بـ three.js", "3D built with three.js"]
+   ],
+   "links": [
+    [
+     "https://amermdd2007-cell.github.io/wasla-kitchen-demo/",
+     ["افتح موقع المطابخ", "Open the kitchens website"]
+    ]
+   ],
+   "show": ["wasla-kitchen-hero", "wasla-kitchen-phone-hero", "wasla-kitchen-phone-designer"],
+   "coverAlt": ["موقع المطابخ: مطبخ زاوية بلون الجوز ⁦3D⁩ وخزانتان مفتوحتان، بجانب أزرار الشكل والمادة واللون", "The kitchens website: a walnut corner kitchen in 3D with two cupboards open, beside the shape, material and colour buttons"],
+   "storyH": ["من أول فكرة إلى طلب على واتساب", "From a first idea to a WhatsApp order"],
+   "story": [
+    {
+     "h": ["اختر الشكل واللون", "Pick a shape and a colour"],
+     "p": ["أربعة أشكال، وخشب أو ألمنيوم، وخزائن من 3 إلى 12 مترًا. يتغيّر المطبخ مع كل اختيار.", "Four layouts, wood or aluminium, and 3 to 12 metres of cupboards. The kitchen changes with every choice."],
+     "pics": ["wasla-kitchen-island"]
+    },
+    {
+     "h": ["أشر إلى مطبخ يعجبك", "Point at a kitchen you like"],
+     "p": ["كل مطبخ من الخمسة يفتح بحجم كبير، ومعه زر يسأل عن سعره برقمه. الصور مؤقتة من Unsplash.", "Each of the five kitchens opens large, with a button that asks for its price by number. The photos are stand-ins from Unsplash."],
+     "pics": ["wasla-kitchen-models"]
+    },
+    {
+     "h": ["خشب أو ألمنيوم", "Wood or aluminium"],
+     "p": ["شكل كل منهما وتنظيفه جنبًا إلى جنب، مع زر يجرّبه على تصميمك.", "How each one looks and cleans, side by side, with a button that tries it on your own design."],
+     "pics": ["wasla-kitchen-materials"]
+    }
+   ],
+   "galleries": [
+    {
+     "kind": "desktop",
+     "h": ["مصمّم المطابخ ⁦3D⁩", "The 3D kitchen designer"],
+     "p": ["اسحب لتدير المطبخ، واضغط على خزانة لترى الصحون والمرطبانات والقدور داخلها. يُكتب الطلب وحده تحت المطبخ، جاهزًا لواتساب.", "Drag to turn the kitchen, and press a cupboard to see the plates, jars and pots inside. The order writes itself under it, ready for WhatsApp."],
+     "items": ["wasla-kitchen-designer"]
+    },
+    {
+     "kind": "phones",
+     "h": ["موقع المطابخ على الهاتف", "The kitchens website on a phone"],
+     "p": ["يظهر المطبخ ⁦3D⁩ قبل الاختيارات، ويبقى في الأسفل زران: اتصل، وصمّم مطبخك.", "The 3D kitchen comes before the choices, and two buttons stay at the bottom: call, and design your kitchen."],
+     "items": ["wasla-kitchen-phone-hero", "wasla-kitchen-phone-designer", "wasla-kitchen-phone-models"]
+    }
+   ]
+  },
+  {
+   "slug": "wasla-wood",
+   "type": ["web"],
+   "name": ["موقع كتالوج أعمال خشبية", "Woodwork catalogue website"],
+   "card": ["كتالوج تجريبي للمطابخ والأبواب والخزائن وغرف النوم، بالعربية والإنجليزية.", "A demo catalogue of kitchens, doors, wardrobes and bedrooms, in Arabic and English."],
+   "desc": ["موقع كتالوج تجريبي للأعمال الخشبية: مطابخ وأبواب وخزائن وغرف نوم، وقائمة مختارات تُرسل على واتساب، بالعربية والإنجليزية.", "A demo catalogue website for woodwork: kitchens, doors, wardrobes and bedrooms, a list of favourites sent by WhatsApp, in Arabic and English."],
+   "h1": ["موقع كتالوج للأعمال الخشبية", "A catalogue website for woodwork"],
+   "lead": ["كتالوج تجريبي صنعناه، عليه اسم شركة Demadera للأعمال الخشبية وصور أعمالها. ليس الموقع الرسمي للشركة، وحقوق الصور لها.", "A demo catalogue we made, with the name and photos of the woodwork company Demadera. It is not the company’s official website, and the photos belong to Demadera."],
+   "facts": [
+    ["موقع تجريبي", "Demo website"],
+    ["عشرة أعمال في أربعة أقسام", "Ten pieces in four categories"],
+    ["بالعربية والإنجليزية", "Arabic and English"]
+   ],
+   "links": [],
+   "show": ["wasla-wood-hero", "wasla-wood-phone-hero", "wasla-wood-phone-works"],
+   "coverAlt": ["كتالوج الأعمال الخشبية: مطبخ أسود بجزيرة، وعبارة «خشب تفصيل على قياس بيتك»", "The woodwork catalogue: a black kitchen with an island, and the line “custom wood, made to fit” in Arabic"],
+   "storyH": ["من القسم إلى القطعة", "From a category to one piece"],
+   "story": [
+    {
+     "h": ["أربعة أقسام", "Four categories"],
+     "p": ["مطابخ وأبواب وخزائن وغرف نوم، لكل قسم صورة وعدد الأعمال فيه.", "Kitchens, doors, wardrobes and bedrooms, each with a photo and the number of pieces in it."],
+     "pics": ["wasla-wood-kinds"]
+    },
+    {
+     "h": ["صفحة لكل عمل", "A page for each piece"],
+     "p": ["تفتح الصورة بملء الشاشة، وبجانبها اللون ورقم العمل وزر للسؤال عنه على واتساب.", "The photo opens full screen, beside the colour, the piece number and a button that asks about it on WhatsApp."],
+     "pics": ["wasla-wood-piece"]
+    },
+    {
+     "h": ["الرسمة تصبح مطبخًا", "The drawing becomes the kitchen"],
+     "p": ["مع نزول الصفحة تنزاح رسمة المطبخ، وتظهر مكانها صورته بعد التنفيذ.", "As the page scrolls, a drawing of the kitchen slides away and the photo of the finished one takes its place."],
+     "pics": ["wasla-wood-draw"]
+    }
+   ],
+   "galleries": [
+    {
+     "kind": "desktop",
+     "h": ["كتالوج الأعمال الخشبية", "The woodwork catalogue"],
+     "p": ["يختار الزائر القسم، ويضغط القلب على الأعمال التي تعجبه، ويرسلها كلها برسالة واحدة على واتساب.", "Visitors filter by category, press the heart on the pieces they like, and send them all in one WhatsApp message."],
+     "items": ["wasla-wood-works"]
+    },
+    {
+     "kind": "desktop",
+     "h": ["الكتالوج نفسه بالإنجليزية", "The same catalogue in English"],
+     "p": ["زر واحد يغيّر اللغة: يُغلق بابان من الخشب على الصفحة، ثم يُفتحان على اللغة الأخرى.", "One button changes the language: two wooden doors close over the page, and open again on the other one."],
+     "items": ["wasla-wood-en-works"]
+    },
+    {
+     "kind": "phones",
+     "h": ["الكتالوج على الهاتف", "The catalogue on a phone"],
+     "p": ["تصطف الأقسام بطاقات عريضة، ويفتح كل عمل وصورته في الأعلى وزر واتساب تحتها.", "The categories stack into wide cards, and each piece opens with its photo on top and the WhatsApp button under it."],
+     "items": ["wasla-wood-phone-kinds", "wasla-wood-phone-works", "wasla-wood-phone-piece"]
+    }
+   ]
   }
  ],
  "labels": {
+  "wasla-kitchen-hero": ["الشاشة الأولى من موقع المطابخ", "The first screen of the kitchens website"],
+  "wasla-kitchen-island": ["مطبخ زيتي بجزيرة في المصمّم ⁦3D⁩", "A green kitchen with an island in the 3D designer"],
+  "wasla-kitchen-models": ["المطابخ للاختيار", "The kitchens to pick from"],
+  "wasla-kitchen-materials": ["الخشب والألمنيوم جنبًا إلى جنب", "Wood and aluminium side by side"],
+  "wasla-kitchen-designer": ["مطبخ زاوية بلون الجوز وخزانتان مفتوحتان", "A walnut corner kitchen with two cupboards open"],
+  "wasla-kitchen-phone-hero": ["الشاشة الأولى", "The first screen"],
+  "wasla-kitchen-phone-designer": ["المطبخ ⁦3D⁩ وأشكاله", "The 3D kitchen and its shapes"],
+  "wasla-kitchen-phone-models": ["المطابخ للاختيار", "The kitchens to pick from"],
+  "wasla-wood-hero": ["الشاشة الأولى من كتالوج الأعمال الخشبية", "The first screen of the woodwork catalogue"],
+  "wasla-wood-phone-hero": ["الشاشة الأولى على الهاتف", "The first screen on a phone"],
+  "wasla-wood-kinds": ["الأقسام الأربعة: مطابخ وأبواب وخزائن وغرف نوم", "The four categories: kitchens, doors, wardrobes and bedrooms"],
+  "wasla-wood-piece": ["مطبخ خشب مع شفاط أسود وتفاصيله", "A wood kitchen with a black hood and its details"],
+  "wasla-wood-draw": ["نصف رسمة ونصف المطبخ بعد التنفيذ", "Half a drawing and half the finished kitchen"],
+  "wasla-wood-works": ["الكتالوج بأقسامه وأزرار القلب", "The catalogue, with its categories and hearts"],
+  "wasla-wood-en-works": ["الكتالوج بالإنجليزية من اليسار إلى اليمين", "The catalogue in English, left to right"],
+  "wasla-wood-phone-kinds": ["الأقسام الأربعة", "The four categories"],
+  "wasla-wood-phone-works": ["الكتالوج", "The catalogue"],
+  "wasla-wood-phone-piece": ["عمل واحد وتفاصيله", "One piece and its details"],
   "sufra-menu": ["القائمة بالعربية", "The menu in Arabic"],
   "sufra-menu-en": ["القائمة بالإنجليزية", "The menu in English"],
   "sufra-list": ["قسم المشاوي", "The grills section"],
