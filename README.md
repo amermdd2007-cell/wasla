@@ -12,7 +12,7 @@
 ## صفحات الأعمال (`work/`)
 - `work/index.html` وصفحة لكل مشروع ناتجة من `tools/work/projects.json` (كل نص `[عربي، إنجليزي]`) و`tools/work/images.json`. لا تُعدَّل صفحات HTML باليد.
 - بعد أي تعديل: `node tools/work/build.mjs` من مجلد المستودع. لا يحتاج إلى تثبيت أي حزمة.
-- ألوان لوحات المشاريع وترتيبها في `LOOK` داخل `build.mjs`، والتنسيق في `work/work.css`، والحركة واللغة في `work/work.js`.
+- ترتيب المشاريع وأغلفتها في `LOOK` داخل `build.mjs`، ولون الخلفية الموحّد هو `--panel`، والتنسيق في `work/work.css`، والحركة واللغة في `work/work.js`.
 
 ## النشر
 أي استضافة ملفات ثابتة: GitHub Pages أو Cloudflare Pages أو Netlify. الصفحات محفوظة جاهزة في المستودع، فالمجلد نفسه هو الموقع.

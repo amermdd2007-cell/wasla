@@ -13,9 +13,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--paper:#f3f2ee;--white:#fbfaf7;--ink:#0e1116;--fg:#0e1116;--slate:#5f6570;--rule:#dedcd5;--lime:#c8f560;--olive:#55700f;--solid:#0e1116;--onSolid:#f3f2ee;--tick:#2e3540;--edge:transparent;--okbg:#eef8d6;--on:#f3f2ee}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#0b0d11;--white:#13171d;--fg:#f3f2ee;--slate:#9aa1ab;--rule:#262c35;--olive:#c8f560;--solid:#c8f560;--onSolid:#0e1116;--tick:#a6d24a;--edge:#2a313b;--okbg:#1f2a12}}
-:root[data-theme=dark]{color-scheme:dark;--paper:#0b0d11;--white:#13171d;--fg:#f3f2ee;--slate:#9aa1ab;--rule:#262c35;--olive:#c8f560;--solid:#c8f560;--onSolid:#0e1116;--tick:#a6d24a;--edge:#2a313b;--okbg:#1f2a12}
+:root{color-scheme:light;--paper:#f3f2ee;--white:#fbfaf7;--ink:#0e1116;--fg:#0e1116;--slate:#5f6570;--rule:#dedcd5;--lime:#c8f560;--olive:#55700f;--solid:#0e1116;--onSolid:#f3f2ee;--tick:#2e3540;--edge:transparent;--okbg:#eef8d6;--on:#f3f2ee;--panel:#e3e2da}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#0b0d11;--white:#13171d;--fg:#f3f2ee;--slate:#9aa1ab;--rule:#262c35;--olive:#c8f560;--solid:#c8f560;--onSolid:#0e1116;--tick:#a6d24a;--edge:#2a313b;--okbg:#1f2a12;--panel:#242a33}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#0b0d11;--white:#13171d;--fg:#f3f2ee;--slate:#9aa1ab;--rule:#262c35;--olive:#c8f560;--solid:#c8f560;--onSolid:#0e1116;--tick:#a6d24a;--edge:#2a313b;--okbg:#1f2a12;--panel:#242a33}
 body,header,.cat,.cartBtn,.chips button,.drawer,input,textarea,.add{transition:background-color .35s,color .35s,border-color .35s}
 .mode{width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--white);display:grid;place-items:center;color:var(--fg);flex:none}
 .mode svg{transition:transform .5s cubic-bezier(.3,1.4,.5,1)}.mode .sun{display:none}
@@ -171,7 +171,7 @@ h2{font-size:clamp(32px,4.2vw,56px);letter-spacing:-.005em}
 /* three projects from work/ */
 .work{padding-block:clamp(56px,8vw,112px) 0}
 .wk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(16px,2vw,28px);margin-bottom:32px}
-.wk span{display:flex;justify-content:center;gap:14px;height:clamp(260px,27vw,360px);padding:24px 24px 0;border-radius:clamp(24px,3.4vw,48px);overflow:hidden;box-shadow:inset 0 0 0 1px var(--edge)}
+.wk span{background:var(--panel);display:flex;justify-content:center;gap:14px;height:clamp(260px,27vw,360px);padding:24px 24px 0;border-radius:clamp(24px,3.4vw,48px);overflow:hidden;box-shadow:inset 0 0 0 1px var(--edge)}
 .wk img{flex:0 1 170px;width:0;height:max-content;border-radius:12px;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .wk .mid{align-items:center;padding-bottom:24px}.wk .mid img{flex:none;width:auto;height:auto;max-width:100%;max-height:100%}
 .wk a:hover img{transform:translateY(-6px)}
@@ -302,9 +302,9 @@ textarea{min-height:88px;resize:vertical}
     <p data-en="Apps, websites, brands and videos, with the story of each one from the idea to the product.">تطبيقات ومواقع وهويات وفيديوهات، مع قصة كل مشروع من الفكرة إلى المنتج.</p>
   </div>
   <div class="wk">
-    <a href="work/bug-hunter.html"><span style="background:#f2a93b"><img src="work/img/bug-hunter-home-520.webp" width="780" height="1688" alt="" loading="lazy" decoding="async"><img src="work/img/bug-hunter-game-520.webp" width="780" height="1688" alt="" loading="lazy" decoding="async"></span><b>Bug Hunter</b><small data-en="A game for learning code, on Google Play">لعبة لتعلّم البرمجة على Google Play</small></a>
-    <a href="work/workplace.html"><span class="mid" style="background:#1f66b5"><img src="work/img/workplace-lab-en-1280.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async"></span><b>Virtual Workplace</b><small data-en="A job simulation for BTEC students">محاكاة وظيفة لطلاب BTEC</small></a>
-    <a href="work/ieee-sight.html"><span class="mid" style="background:#cc1a42"><img src="work/img/ieee-post-middle-800.webp" width="1080" height="1440" alt="" loading="lazy" decoding="async"></span><b>IEEE SIGHT PU</b><small data-en="Launch posts and logo for a university branch">منشورات الإطلاق والشعار لفرع جامعي</small></a>
+    <a href="work/bug-hunter.html"><span><img src="work/img/bug-hunter-home-520.webp" width="780" height="1688" alt="" loading="lazy" decoding="async"><img src="work/img/bug-hunter-game-520.webp" width="780" height="1688" alt="" loading="lazy" decoding="async"></span><b>Bug Hunter</b><small data-en="A game for learning code, on Google Play">لعبة لتعلّم البرمجة على Google Play</small></a>
+    <a href="work/workplace.html"><span class="mid"><img src="work/img/workplace-lab-en-1280.webp" width="1600" height="1000" alt="" loading="lazy" decoding="async"></span><b>Virtual Workplace</b><small data-en="A job simulation for BTEC students">محاكاة وظيفة لطلاب BTEC</small></a>
+    <a href="work/ieee-sight.html"><span class="mid"><img src="work/img/ieee-post-middle-800.webp" width="1080" height="1440" alt="" loading="lazy" decoding="async"></span><b>IEEE SIGHT PU</b><small data-en="Launch posts and logo for a university branch">منشورات الإطلاق والشعار لفرع جامعي</small></a>
   </div>
   <a class="pill dark" href="work/index.html" data-en="See all our work">شاهد كل الأعمال</a>
 </div></section>

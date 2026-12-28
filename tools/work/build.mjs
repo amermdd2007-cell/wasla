@@ -8,17 +8,17 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 const T=(tag,[ar,en],at='')=>`<${tag}${at&&' '+at} data-en="${esc(en)}">${esc(ar)}</${tag}>`;
 const lab=([ar,en])=>`aria-label="${esc(ar)}" data-en-label="${esc(en)}"`;
 
-// each project's panel colour, its width in the index grid, and its cover pictures (up: phone screens rising from the bottom)
+// each project's width in the index grid, and its cover pictures (up: phone screens rising from the bottom)
 const LOOK={
- 'bug-hunter':{bg:'#f2a93b',n:12,up:1,pics:['bug-hunter-paths','bug-hunter-home','bug-hunter-game','bug-hunter-daily']},
- workplace:{bg:'#1f66b5',n:7,pics:['workplace-lab-en']},
- reels:{bg:'#16294a',n:5,pics:['reel-cpp-in-a-minute','reel-cpp-cheat-sheet']},
- 'ieee-sight':{bg:'#cc1a42',n:5,pics:['ieee-post-middle']},
- wasla:{bg:'#c8f560',n:7,pics:['wasla-site-hero']},
- 'bug-hunter-launch':{bg:'#3b2a86',n:4,pics:['marketing-launch-post']},
- masar:{bg:'#44bfb7',n:4,up:1,pics:['masar-rafeeq-dark','masar-home-light']},
- pocketdeck:{bg:'#59616d',n:4,up:1,pics:['pocketdeck-monitor','pocketdeck-media']},
- 'travel-jo':{bg:'#0b7f7c',n:12,up:1,pics:['travel-jo-038','travel-jo-012','travel-jo-001','travel-jo-014','travel-jo-049']},
+ 'bug-hunter':{n:12,up:1,pics:['bug-hunter-paths','bug-hunter-home','bug-hunter-game','bug-hunter-daily']},
+ workplace:{n:7,pics:['workplace-lab-en']},
+ reels:{n:5,pics:['reel-cpp-in-a-minute','reel-cpp-cheat-sheet']},
+ 'ieee-sight':{n:5,pics:['ieee-post-middle']},
+ wasla:{n:7,pics:['wasla-site-hero']},
+ 'bug-hunter-launch':{n:4,pics:['marketing-launch-post']},
+ masar:{n:4,up:1,pics:['masar-rafeeq-dark','masar-home-light']},
+ pocketdeck:{n:4,up:1,pics:['pocketdeck-monitor','pocketdeck-media']},
+ 'travel-jo':{n:12,up:1,pics:['travel-jo-038','travel-jo-012','travel-jo-001','travel-jo-014','travel-jo-049']},
 };
 const ORDER=Object.keys(LOOK),by=s=>projects.find(p=>p.slug===s);
 
@@ -80,12 +80,12 @@ ${body}
 
 const idea=(h,ar,en)=>`<section class="idea w sec"><div class="in"><div>${T('h2',h)}${T('p',['حدّثنا عن فكرتك، وسنردّ عليك خلال يوم بخطة وسعر ومدة.','Tell us your idea and we will get back to you within a day with a plan, a price and a timeline.'])}</div>${waA(ar,en,'pill lime',['حدّثنا عن فكرتك','Tell us your idea'])}</div></section>`;
 const flat=s=>s.pics.every(k=>IMG[k][0]>IMG[k][1]*1.2);
-const story=(steps,bg)=>`<ol class="story${steps.every(flat)?' flat':''}" style="--n:${steps.length};--bg:${bg}">${steps.map(s=>`<li><span class="dotl"></span><div>${T('h3',s.h)}${T('p',s.p)}</div><div class="pics">${s.pics.map(k=>shot(k,'(max-width:860px) 80vw, 400px')).join('')}</div></li>`).join('')}</ol>`;
+const story=steps=>`<ol class="story${steps.every(flat)?' flat':''}" style="--n:${steps.length}">${steps.map(s=>`<li><span class="dotl"></span><div>${T('h3',s.h)}${T('p',s.p)}</div><div class="pics">${s.pics.map(k=>shot(k,'(max-width:860px) 80vw, 400px')).join('')}</div></li>`).join('')}</ol>`;
 const clip=(v,a,poster=`video/${v}.webp`)=>`<video muted loop playsinline preload="none" poster="${poster}" src="video/${v}.mp4" style="--a:${a}" aria-hidden="true"></video>`;
 
 // ---------- index
 const HUNG=[['bug-hunter','bug-hunter-home',22,60,11],['ieee-sight','ieee-post-middle',37.5,38,15],['wasla','wasla-site-hero',56,62,24],['reels','reel-cpp-in-a-minute',73,44,12.5]];
-const cover=s=>{const p=by(s),l=LOOK[s];return `<li${l.n===12?' class="full"':''} data-type="${p.type.join(' ')}" style="--n:${l.n};--h:${l.n===12?'36vw':l.n===4?'30vw':'34vw'}"><a class="cover" href="${s}.html"><span class="pic${l.up?' up':''}" style="--bg:${l.bg}">${l.pics.map(k=>img(k,l.up?'230px':'(max-width:680px) 90vw, 620px',none)).join('')}</span>${T('h3',p.name)}${T('p',p.card)}</a></li>`};
+const cover=s=>{const p=by(s),l=LOOK[s];return `<li${l.n===12?' class="full"':''} data-type="${p.type.join(' ')}" style="--n:${l.n};--h:${l.n===12?'36vw':l.n===4?'30vw':'34vw'}"><a class="cover" href="${s}.html"><span class="pic${l.up?' up':''}">${l.pics.map(k=>img(k,l.up?'230px':'(max-width:680px) 90vw, 620px',none)).join('')}</span>${T('h3',p.name)}${T('p',p.card)}</a></li>`};
 page({file:'index.html',cur:'page',share:'wasla-logo-dark-1280.webp',
  title:['أعمال وصلة','Work by Wasla'],
  desc:['أعمال وصلة: تطبيقات ومواقع وهويات بصرية ومنشورات وفيديوهات قصيرة، مع قصة كل مشروع من الفكرة إلى المنتج.','Work by Wasla: apps, websites, brands, posts and reels.'],
@@ -102,7 +102,7 @@ page({file:'index.html',cur:'page',share:'wasla-logo-dark-1280.webp',
 ${story([
  {h:['نظام المنتج في Figma أولًا','The product system in Figma first'],p:['الألوان والخطوط والمكوّنات تدخل Figma أولًا، ثم تُبنى كل شاشة من هذه القطع فيبقى التطبيق قطعة واحدة.','Colours, type and components go into Figma first. Every screen is then built from those parts, so the app stays one piece.'],pics:['bug-hunter-design-system','bug-hunter-game']},
  {h:['البناء بـ Flutter','Built in Flutter'],p:['نكتب التطبيق من ملف Figma نفسه، بالعربية والإنجليزية، وننشره على Google Play.','We write the app from the same Figma file, in Arabic and English, and publish it on Google Play.'],pics:['amer-coding']},
- {h:['منشورات وفيديوهات الإطلاق','Launch posts and reels'],p:['صور المتجر والملصقات وفيديوهات إنستغرام، كلها بأسلوب التطبيق نفسه.','Store art, posters and Instagram reels, all in the app’s own style.'],pics:['marketing-poster-dark','marketing-launch-post']}],'#dfe3d3')}
+ {h:['منشورات وفيديوهات الإطلاق','Launch posts and reels'],p:['صور المتجر والملصقات وفيديوهات إنستغرام، كلها بأسلوب التطبيق نفسه.','Store art, posters and Instagram reels, all in the app’s own style.'],pics:['marketing-poster-dark','marketing-launch-post']}])}
 </div></section>
 <section class="who w sec"><div class="in">${img('amer-table','(max-width:860px) 92vw, 680px').replace('<img ','<img class="ph" ')}<div>${T('h2',['عامر الدلق، مؤسس وصلة','Amer AL Dalaq, founder of Wasla'])}
 ${T('p',['طالب ومصمم ومطوّر Flutter. بدأ مع Figma بتطبيق سياحي صمّمه على مدى ثمانية أشهر، ثم تعلّم Flutter ونشر لعبة Bug Hunter بنفسه.','Student, designer and Flutter developer. Amer started in Figma with a tourism app designed over eight months, then learned Flutter and shipped the game Bug Hunter alone.'])}
@@ -132,10 +132,10 @@ ORDER.forEach((s,i)=>{const p=by(s),l=LOOK[s],nx=by(ORDER[(i+1)%ORDER.length]);
  body:`<section class="hero w" style="padding-bottom:0"><div class="in">
   <a class="crumb" href="index.html">${back}${T('span',['كل الأعمال','All work'])}</a>
   <div class="top">${T('h1',p.h1,'style="font-size:clamp(34px,4.6vw,62px)"')}<div>${T('p',p.lead,'class="lead"')}<div class="act">${T('a',SEE[p.galleries[0].kind]||['شاهد الشاشات','See the screens'],'class="pill dark" href="#gallery"')}${p.links[0]?T('a',p.links[0][1],`class="pill line" href="${p.links[0][0]==='../'?'../index.html':p.links[0][0]}"${p.links[0][0]==='../'?'':' target="_blank" rel="noopener"'}`):''}</div></div></div>
-  <div class="stage${s==='workplace'?' vid':''}" style="--bg:${l.bg}">${stage}</div>
+  <div class="stage${s==='workplace'?' vid':''}">${stage}</div>
   <ul class="facts">${p.facts.map(f=>T('li',f)).join('')}</ul>
 </div></section>
-<section class="w sec"><div class="in"><div class="sh">${T('h2',p.storyH)}</div>${story(p.story,`color-mix(in srgb,${l.bg} 22%,var(--paper))`)}</div></section>
+<section class="w sec"><div class="in"><div class="sh">${T('h2',p.storyH)}</div>${story(p.story)}</div></section>
 ${s==='bug-hunter'?FIX:''}
 ${p.galleries.map((g,j)=>gallery(g,j,p)).join('\n')}
 ${b?`<section class="w sec"><div class="in"><div class="sh">${T('h2',b.h)}${T('p',b.p)}</div><div class="built"><ul>${b.stack.map(([h,t])=>`<li>${T('h3',h)}${T('p',t)}</li>`).join('')}</ul><div class="code">${b.code.map(k=>shot(k,'(max-width:860px) 92vw, 640px')).join('')}</div></div></div></section>`:''}
