@@ -8,7 +8,7 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 const T=(tag,[ar,en],at='')=>`<${tag}${at&&' '+at} data-en="${esc(en)}">${esc(ar)}</${tag}>`;
 const lab=([ar,en])=>`aria-label="${esc(ar)}" data-en-label="${esc(en)}"`;
 
-// each project's width in the index grid, and its cover pictures (up: phone screens rising from the bottom)
+// each project's width in the index grid, and its cover pictures (up: phone screens in one straight row)
 const LOOK={
  'bug-hunter':{n:12,up:1,pics:['bug-hunter-paths','bug-hunter-home','bug-hunter-game','bug-hunter-daily']},
  workplace:{n:7,pics:['workplace-lab-en']},
@@ -87,14 +87,14 @@ const story=steps=>`<ol class="story${steps.every(flat)?' flat':''}" style="--n:
 const clip=(v,a,poster=`video/${v}.webp`)=>`<video muted loop playsinline preload="none" poster="${poster}" src="video/${v}.mp4" style="--a:${a}" aria-hidden="true"></video>`;
 
 // ---------- index
-const HUNG=[['bug-hunter','bug-hunter-home',22,60,11],['ieee-sight','ieee-post-middle',37.5,38,15],['wasla','wasla-site-hero',56,62,24],['reels','reel-cpp-in-a-minute',73,44,12.5]];
-const cover=s=>{const p=by(s),l=LOOK[s];return `<li${l.n===12?' class="full"':''} data-type="${p.type.join(' ')}" style="--n:${l.n};--h:${l.n===12?'36vw':l.n===4?'30vw':'34vw'}"><a class="cover" href="${s}.html"><span class="pic${l.up?' up':''}">${l.pics.map(k=>img(k,l.up?'230px':'(max-width:680px) 90vw, 620px',none)).join('')}</span>${T('h3',p.name)}${T('p',p.card)}</a></li>`};
+const HUNG=[['bug-hunter','bug-hunter-home',15.9,50,9.8],['ieee-sight','ieee-post-middle',30.9,50,15.8],['wasla','wasla-site-hero',57.9,50,33.7],['reels','reel-cpp-in-a-minute',82.9,50,11.9]];
+const cover=s=>{const p=by(s),l=LOOK[s];return `<li${l.n===12?' class="full"':''} data-type="${p.type.join(' ')}" style="--n:${l.n};--h:${l.n===12?'36vw':l.n===4?'30vw':'34vw'}"><a class="cover" href="${s}.html"><span class="pic${l.up?` up" style="--k:${l.pics.length}`:''}">${l.pics.map(k=>img(k,l.up?'230px':'(max-width:680px) 90vw, 620px',none)).join('')}</span>${T('h3',p.name)}${T('p',p.card)}</a></li>`};
 page({file:'index.html',cur:'page',share:'wasla-logo-dark-1280.webp',
  title:['أعمال وصلة','Work by Wasla'],
  desc:['أعمال وصلة: تطبيقات ومواقع وهويات بصرية ومنشورات وفيديوهات قصيرة، مع قصة كل مشروع من الفكرة إلى المنتج.','Work by Wasla: apps, websites, brands, posts and reels.'],
  body:`<section class="hero w"><div class="in">
   <div class="top">${T('h1',['مشاريع بدأت بفكرة','Projects that began as an idea'])}${T('p',['اثنا عشر مشروعًا من التطبيقات والمواقع والهويات والفيديوهات. في كل صفحة: المشكلة، وما صنعناه، وما تغيّر بعده.','Twelve projects: apps, websites, brands and videos. Each page shows the problem, what we made and what changed after.'],'class="lead"')}</div>
-  <div class="path"><svg viewBox="0 0 1280 500" preserveAspectRatio="none" aria-hidden="true"><path class="c" pathLength="1" d="M1180 390 C 1080 90, 860 130, 640 270 S 260 450, 110 110" fill="none" stroke="#C8F560" stroke-width="16" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><i class="d0"></i><i class="d1"></i>${HUNG.map(([s,k,x,y,w],i)=>`<a href="${s}.html" ${lab(by(s).name)}class="h${i}" style="--i:${i};--x:${x}%;--y:${y}%;--s:${w}%;--d:${(.35+i*.22).toFixed(2)}s">${img(k,'(max-width:600px) 40vw, 310px',{...none,now:1})}</a>`).join('')}</div>
+  <div class="path"><svg viewBox="0 0 1280 500" preserveAspectRatio="none" aria-hidden="true"><path class="c" pathLength="1" d="M1180 390 C 1080 90, 860 130, 640 270 S 260 450, 110 110" fill="none" stroke="#C8F560" stroke-width="16" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><i class="d0"></i><i class="d1"></i>${HUNG.map(([s,k,x,y,w],i)=>`<a href="${s}.html" ${lab(by(s).name)}class="h${i}" style="--i:${i};--x:${x}%;--y:${y}%;--s:${w}%;--d:${(.35+i*.22).toFixed(2)}s">${img(k,'(max-width:600px) 40vw, 440px',{...none,now:1})}</a>`).join('')}</div>
 </div></section>
 <section class="w" id="work"><div class="in">
   <div class="chips" id="filter" role="group" ${lab(['نوع المشروع','Project type'])}>${[['all',['الكل','All']],['app',['تطبيقات','Apps']],['web',['مواقع وأنظمة','Websites and systems']],['brand',['هوية ومنشورات','Brands and posts']],['video',['فيديوهات','Videos']]].map(([t,w],i)=>T('button',w,`type="button" data-t="${t}" aria-pressed="${!i}"`)).join('')}</div>

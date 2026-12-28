@@ -78,7 +78,7 @@ h1{font-size:clamp(38px,5.6vw,76px);line-height:1.1;letter-spacing:-.01em}
 .path a{position:absolute;inset-inline-start:var(--x);top:var(--y);width:var(--s);translate:50% -50%;border-radius:clamp(8px,1.1vw,16px);overflow:hidden;box-shadow:0 14px 34px #0008;animation:fade .7s var(--d) cubic-bezier(.2,.7,.2,1) backwards;transition:scale .3s}
 [dir=ltr] .path a{translate:-50% -50%}
 .path a:hover{scale:1.04}.path img{width:100%;height:auto}
-@media(max-width:600px){.path{height:340px}.path .d0{width:40px;height:40px;border-width:10px}.path .d1{width:46px;height:46px}.path .h0{--x:27%!important;--y:62%!important;--s:23%!important}.path .h1{--x:52%!important;--y:30%!important;--s:29%!important}.path .h2{--x:62%!important;--y:77%!important;--s:46%!important}.path .h3{display:none}}
+@media(max-width:600px){.path{height:340px}.path .d0{width:40px;height:40px;border-width:10px}.path .d1{width:46px;height:46px}.path .h0{--x:19.7%!important;--s:19.4%!important}.path .h1{--x:48.1%!important;--s:31.4%!important}.path .h3{--x:78.6%!important;--s:23.6%!important}.path .h2{display:none}}
 
 /* the work */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -92,14 +92,14 @@ h1{font-size:clamp(38px,5.6vw,76px);line-height:1.1;letter-spacing:-.01em}
 .pic{display:flex;justify-content:center;align-items:center;gap:clamp(8px,1.4vw,20px);height:clamp(270px,var(--h),520px);padding:clamp(16px,2.4vw,32px);border-radius:var(--r);background:var(--panel);overflow:hidden;box-shadow:inset 0 0 0 1px var(--edge)}
 .covers.some .pic{height:clamp(270px,32vw,420px)}
 .pic img{height:auto;max-height:100%;width:auto;flex:0 1 auto;object-fit:contain;border-radius:clamp(8px,1vw,14px);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-/* phone screens rise from the bottom edge */
-.pic.up{align-items:flex-start;padding-bottom:0}.pic.up img{flex:0 1 230px;width:0;max-height:none}
-.pic.up img:nth-child(2){margin-top:clamp(18px,3vw,40px)}
+/* phone screens: one straight row, all the same size and shown whole. --k is how many there are */
+.pic.up{container-type:size;--g:clamp(8px,1.4vw,20px)}
+.pic.up img{flex:none;width:min(100cqh/2.164,(100cqw - var(--g)*(var(--k) - 1))/var(--k));max-height:none;aspect-ratio:1/2.164;object-fit:cover;object-position:top}
 .cover:hover .pic img{transform:translateY(-6px)}
 .cover h3{font-size:clamp(21px,2vw,27px);margin-top:18px}.cover p{color:var(--slate);margin-top:4px;max-width:36em}
 .cover:hover h3{text-decoration:underline;text-decoration-color:var(--olive);text-decoration-thickness:3px;text-underline-offset:7px}
 @media(max-width:1000px){.pic{padding:16px;gap:10px}}
-@media(max-width:680px){.covers li,.covers.some li,.covers li.full{grid-column:1/-1}.pic,.covers.some .pic{height:290px}.pic.up img:nth-child(n+4){display:none}}
+@media(max-width:680px){.covers li,.covers.some li,.covers li.full{grid-column:1/-1}.pic,.covers.some .pic{height:290px}.pic.up{--g:10px}.pic.up img{width:min(100cqh/2.164,(100cqw - var(--g)*(min(var(--k),3) - 1))/min(var(--k),3))}.pic.up img:nth-child(n+4){display:none}}
 
 .sec{padding-block:clamp(56px,7vw,104px) 0}
 h2{font-size:clamp(28px,3.4vw,46px);letter-spacing:-.005em}
