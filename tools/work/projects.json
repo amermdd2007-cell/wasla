@@ -1,0 +1,813 @@
+{
+ "projects": [
+  {
+   "slug": "bug-hunter",
+   "type": [
+    "app"
+   ],
+   "name": ["Bug Hunter", "Bug Hunter"],
+   "card": ["لعبة لتعلّم البرمجة على Google Play، أعدنا تصميمها لتشبه أداة تصحيح حقيقية.", "A game for learning code on Google Play, redesigned to look like a real debugger."],
+   "desc": ["يصلح اللاعب خطأً واحدًا في كل مرحلة داخل كود حقيقي، بلغات ⁦C++⁩ وPython وJava وغيرها. صمّمنا منها ثلاث نسخ وبنينا كل واحدة بـ Flutter.", "Players fix one bug a level in real code, in C++, Python, Java and more. We designed three versions of it and built each one in Flutter."],
+   "h1": ["Bug Hunter، لعبة لتعلّم البرمجة", "Bug Hunter, a game for learning code"],
+   "lead": ["يصلح اللاعب خطأً واحدًا في كل مرحلة داخل كود حقيقي، بلغات ⁦C++⁩ وPython وJava وغيرها. صمّمنا منها ثلاث نسخ وبنينا كل واحدة بـ Flutter.", "Players fix one bug a level in real code, in C++, Python, Java and more. We designed three versions of it and built each one in Flutter."],
+   "facts": [
+    ["التصميم وFlutter وصفحة المتجر", "Design, Flutter and the store page"],
+    ["25 شاشة هاتف و3 شاشات تابلت", "25 phone and 3 tablet screens"],
+    ["منشورة على Google Play منذ 2026", "Live on Google Play since 2026"]
+   ],
+   "links": [
+    [
+     "https://play.google.com/store/apps/details?id=com.amer.bughunter",
+     ["حمّل Bug Hunter من Google Play", "Get Bug Hunter on Google Play"]
+    ]
+   ],
+   "show": [
+    "bug-hunter-game",
+    "bug-hunter-result",
+    "bug-hunter-home",
+    "bug-hunter-paths",
+    "bug-hunter-profile"
+   ],
+   "coverAlt": ["ثلاث شاشات من Bug Hunter: الرئيسية، ومرحلة سطر خطئها بالأحمر، والنتيجة بعد الإصلاح", "Three Bug Hunter screens: home, a level with the bug line in red, and the result after the fix"],
+   "storyH": ["المشكلة وإعادة التصميم والإطلاق", "The problem, the redesign and the launch"],
+   "story": [
+    {
+     "h": ["النسخة 2.0 بدت مصنوعة بالذكاء الاصطناعي", "Version 2.0 looked AI-made"],
+     "p": ["تدرّجات نيون وبطاقات متوهجة وإيموجي في كل مكان. قال اللاعبون ذلك بأنفسهم، وبعضهم لم يصدّق أن طالبًا بناها.", "Neon gradients, glowing cards and emoji everywhere. Players said so themselves, and some did not believe a student had built it."],
+     "pics": ["bug-hunter-v2-home", "bug-hunter-v2-level"]
+    },
+    {
+     "h": ["النسخة 3.0 تنقل أداة تصحيح حقيقية", "Version 3.0 copies a real debugger"],
+     "p": ["أرقام أسطر، وخط أحمر متعرّج تحت الخطأ، ونقاط توقّف، وزوايا 4px، والعنبري للتحذيرات فقط. بنينا نظام التصميم أولًا.", "Line numbers, a red squiggle under the bug, breakpoint dots, 4px corners and amber only for warnings. We built the design system first."],
+     "pics": ["bug-hunter-paths", "bug-hunter-boss"]
+    },
+    {
+     "h": ["نُشرت كنسخة 3.0", "Shipped as version 3.0"],
+     "p": ["نزلت إعادة التصميم على Google Play في نوفمبر 2026، مع صور متجر جديدة ولافتة بالأسلوب نفسه.", "The redesign went live on Google Play in November 2026, with new store screenshots and a banner in the same style."],
+     "pics": ["bug-hunter-game", "bug-hunter-result"]
+    }
+   ],
+   "galleries": [
+    {
+     "kind": "phones",
+     "h": ["Bug Hunter 3.0 شاشةً شاشة", "Bug Hunter 3.0, screen by screen"],
+     "p": ["الطريق الذي يمشيه اللاعب: الرئيسية واللغات والمرحلة والنتيجة والدرس.", "The path a player takes: home, the languages, a level, the result and the lesson."],
+     "items": [
+      "bug-hunter-home",
+      "bug-hunter-paths",
+      "bug-hunter-language",
+      "bug-hunter-game",
+      "bug-hunter-result",
+      "bug-hunter-lesson"
+     ]
+    },
+    {
+     "kind": "phones",
+     "h": ["خطأ اليوم والمبارزات والحشرة الأليفة", "Daily bugs, duels and the pet bug"],
+     "p": ["ست شاشات أخرى من الخمس والعشرين: الأوضاع التي تعيد اللاعبين كل يوم.", "Six more of the 25 screens: the modes that bring players back each day."],
+     "items": [
+      "bug-hunter-daily",
+      "bug-hunter-boss",
+      "bug-hunter-duel",
+      "bug-hunter-profile",
+      "bug-hunter-code-golf",
+      "bug-hunter-pet"
+     ]
+    },
+    {
+     "kind": "tablets",
+     "h": ["اللعبة نفسها على الآيباد", "The same game on an iPad"],
+     "p": ["ثلاثة تصاميم للتابلت: المحرّر يأخذ المساحة التي لا يعطيها الهاتف.", "Three tablet layouts: the editor gets the room the phone cannot give it."],
+     "items": [
+      "bug-hunter-ipad-home",
+      "bug-hunter-ipad-game",
+      "bug-hunter-ipad-paths"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ieee-sight",
+   "type": [
+    "brand"
+   ],
+   "name": ["IEEE SIGHT PU", "IEEE SIGHT PU"],
+   "card": ["منشورات «قريبًا» مترابطة وشعار مركّب لـ IEEE SIGHT في جامعة فيلادلفيا.", "Linked coming-soon posts and a logo lockup for IEEE SIGHT at Philadelphia University."],
+   "desc": ["يبدأ فرع الطلاب مجموعة SIGHT للتكنولوجيا الإنسانية. صمّمنا ثلاثة منشورات «قريبًا» مترابطة، والشعار المركّب، وصورة الحساب.", "The student branch is starting SIGHT, its humanitarian technology group. We designed three linked coming-soon posts, the logo lockup and the profile picture."],
+   "h1": ["منشورات إطلاق IEEE SIGHT في فيلادلفيا", "Launch posts for IEEE SIGHT PU"],
+   "lead": ["يبدأ فرع الطلاب مجموعة SIGHT للتكنولوجيا الإنسانية. صمّمنا ثلاثة منشورات «قريبًا» مترابطة، والشعار المركّب، وصورة الحساب.", "The student branch is starting SIGHT, its humanitarian technology group. We designed three linked coming-soon posts, the logo lockup and the profile picture."],
+   "facts": [
+    ["المنشورات والشعار المركّب وصورة الحساب", "Posts, logo lockup, profile picture"],
+    ["ثلاثة منشورات بمقاس ⁦1080 × 1440⁩", "Three posts at 1080 × 1440"],
+    ["خطّا Montserrat وIBM Plex Sans Arabic", "Montserrat and IBM Plex Sans Arabic"]
+   ],
+   "links": [],
+   "show": ["ieee-lockup", "ieee-post-middle"],
+   "coverAlt": ["منشور IEEE SIGHT الأوسط والشعار المركّب والمنشورات الثلاثة المتصلة", "The middle IEEE SIGHT post, the logo lockup and the three linked posts"],
+   "storyH": ["من شعار عالمي إلى إطلاق فرع", "From a global logo to a branch launch"],
+   "story": [
+    {
+     "h": ["شكل لإطلاق SIGHT في فيلادلفيا", "A launch look for SIGHT at PU"],
+     "p": ["كان لـ SIGHT شعار عالمي ولا شيء يخص جامعة فيلادلفيا، وكان على الإطلاق أن يُقرأ كقصة واحدة في الحساب.", "SIGHT had a global logo but nothing for Philadelphia University. The launch had to read as one story on the profile."],
+     "pics": [
+      "ieee-lockup"
+     ]
+    },
+    {
+     "h": ["ثلاثة منشورات وحلقة واحدة", "Three posts, one ring"],
+     "p": ["تمتد حلقة شعار SIGHT عبر المنشورات الثلاثة، والقرمزي المأخوذ من شريط الجامعة يحدّد الأطراف الخارجية.", "The ring from the SIGHT logo runs across all three posts. Crimson from the university ribbon marks the outer edges."],
+     "pics": [
+      "ieee-triptych"
+     ]
+    },
+    {
+     "h": ["تعديلات بعد ملاحظات الفريق", "Changed after the team’s notes"],
+     "p": ["طلبوا شعار الفرع في الأعلى، وأطرافًا ثابتة في الشبكة، وشريطًا بقصّة الفروع الأخرى. صارت المنشورات ⁦3:4⁩ فلا يُقصّ منها شيء.", "They asked for the branch logo on top, edges that hold on the grid and the ribbon cut like other branches’. The posts became 3:4, so nothing is cropped."],
+     "pics": [
+      "ieee-grid"
+     ]
+    }
+   ],
+   "galleries": [
+    {
+     "kind": "posts",
+     "h": ["المنشورات الثلاثة بترتيب النشر", "The three posts, in posting order"],
+     "p": ["يُنشر الأيمن أولًا، فيظهرون في الحساب بالترتيب الصحيح في النهاية.", "The right one goes up first, so the profile shows them left to right in the end."],
+     "items": [
+      "ieee-post-left",
+      "ieee-post-middle",
+      "ieee-post-right"
+     ]
+    },
+    {
+     "kind": "logo",
+     "h": ["شعار SIGHT PU وصورة الحساب", "The SIGHT PU logo and profile picture"],
+     "p": ["يأخذ الشريط قصّة زوايا شرائط الفروع الأخرى، بقرمزي الجامعة ⁦#CC1A42⁩.", "The ribbon copies the corner cuts of the other branches’ ribbons, in the university’s crimson, #CC1A42."],
+     "items": ["ieee-lockup", "ieee-pfp"]
+    }
+   ]
+  },
+  {
+   "slug": "reels",
+   "type": [
+    "video"
+   ],
+   "name": ["فيديوهات ⁦@bughunter_code⁩", "Reels for @bughunter_code"],
+   "card": ["فيديوهات قصيرة لطلاب البرمجة، مصنوعة بالكود باستخدام Remotion.", "Short videos for programming students, animated in code with Remotion."],
+   "desc": ["فيديوهات قصيرة لصفحة Bug Hunter على إنستغرام، مصنوعة بالكود باستخدام Remotion: فكرة واحدة في كل مشهد، وترجمة كلمة بكلمة، وتعليق صوتي بالعربية.", "Short videos for the Bug Hunter Instagram page, animated in code with Remotion: one idea a scene, captions word by word and an Arabic voice-over."],
+   "h1": ["فيديوهات قصيرة لطلاب البرمجة", "Reels for programming students"],
+   "lead": ["فيديوهات قصيرة لصفحة Bug Hunter على إنستغرام، مصنوعة بالكود باستخدام Remotion: فكرة واحدة في كل مشهد، وترجمة كلمة بكلمة، وتعليق صوتي بالعربية.", "Short videos for the Bug Hunter Instagram page, animated in code with Remotion: one idea a scene, captions word by word and an Arabic voice-over."],
+   "facts": [
+    ["الفكرة والنص والحركة والنشر", "Idea, script, motion and posting"],
+    ["أكثر من 20 فيديو منشورًا", "More than 20 reels published"],
+    ["مصنوعة بـ Remotion وReact", "Made with Remotion and React"]
+   ],
+   "links": [
+    [
+     "https://www.instagram.com/bughunter_code/",
+     ["شاهد ⁦@bughunter_code⁩ على إنستغرام", "See @bughunter_code on Instagram"]
+    ]
+   ],
+   "show": [
+    "cpp-in-a-minute",
+    "cpp-cheat-sheet",
+    "python-in-a-minute",
+    "i-plus-plus"
+   ],
+   "coverAlt": ["لقطات من ثلاثة فيديوهات: ⁦C++⁩ في دقيقة، وملخّص ⁦C++⁩، وPython في دقيقة", "Frames from three reels: C++ in a minute, the C++ cheat sheet and Python in a minute"],
+   "storyH": ["من 250 مشاهدة إلى 112,700", "From 250 views to 112,700"],
+   "story": [
+    {
+     "h": ["فيديوهات الاختبارات وصلت إلى قلّة", "Quiz reels reached few people"],
+     "p": ["وصلت أول فيديوهات الاختبارات إلى 250 حتى 600 شخص، ولم تجلب متابعين تقريبًا.", "The first quiz reels reached 250 to 600 people and brought almost no followers."],
+     "pics": ["reel-i-plus-plus", "reel-i-plus-plus-b"]
+    },
+    {
+     "h": ["فيديوهات يحفظها الطلاب قبل الامتحان", "Reels students save before exams"],
+     "p": ["قرأنا الأرقام بعد كل منشور. الملخّصات السريعة قبل الامتحانات حُفظت وشوركت، والتعريفات لم تُحفظ. ملخّص واحد وصل إلى 40,100 مشاهدة.", "We read the numbers after every post. Fast summaries before exams were saved and shared; definitions were not. A cheat sheet reached 40,100 views."],
+     "pics": ["reel-cpp-cheat-sheet", "reel-cpp-cheat-sheet-b"]
+    },
+    {
+     "h": ["112,700 مشاهدة لفيديو واحد", "112,700 views on one reel"],
+     "p": ["وصل «⁦C++⁩ في دقيقة» إلى 112,700 مشاهدة و3,616 حفظًا و2,557 مشاركة، ونمت الصفحة من 564 إلى 1,873 متابعًا في يوم ونصف.", "“C++ in a minute” reached 112,700 views, 3,616 saves and 2,557 shares. The page grew from 564 to 1,873 followers in a day and a half."],
+     "pics": ["reel-cpp-in-a-minute", "reel-cpp-in-a-minute-b"]
+    }
+   ],
+   "galleries": [
+    {
+     "kind": "reels",
+     "h": ["ستة فيديوهات للمشاهدة", "Six reels to watch"],
+     "p": ["اضغط على الفيديو لتشغيله بالصوت. لا يُحمَّل أي فيديو قبل أن تضغط عليه.", "Press a reel to play it with sound. Each one loads only when you press it."],
+     "items": [
+      [
+       "cpp-in-a-minute",
+       ["⁦C++⁩ في دقيقة", "C++ in a minute"]
+      ],
+      [
+       "cpp-cheat-sheet",
+       ["ملخّص ⁦C++⁩", "C++ cheat sheet"]
+      ],
+      [
+       "exam-bugs",
+       ["ثلاثة أخطاء تكلّف علامات الامتحان", "Three bugs that cost exam marks"]
+      ],
+      [
+       "python-in-a-minute",
+       ["Python في دقيقة", "Python in a minute"]
+      ],
+      [
+       "i-plus-plus",
+       ["i++ أم ++i", "i++ or ++i"]
+      ],
+      [
+       "three-am",
+       ["البرمجة في الثالثة فجرًا", "Coding at 3 a.m."]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "bug-hunter-launch",
+   "type": [
+    "brand"
+   ],
+   "name": ["إطلاق Bug Hunter", "Bug Hunter launch"],
+   "card": ["صفحة Google Play وملصقات A4 ومنشورات إنستغرام لإطلاق اللعبة.", "The Google Play page, A4 posters and Instagram posts for the game’s launch."],
+   "desc": ["كل ما حول اللعبة كان يجب أن يشبهها: صفحة Google Play، وملصقات A4 للجامعة، ومنشورات إنستغرام وقصصه، ومنشور الإطلاق.", "Everything around the game had to look like the game: the Google Play page, A4 posters for campus, Instagram posts and stories, and the launch post."],
+   "h1": ["صفحة المتجر والمنشورات لـ Bug Hunter", "Store page and posts for Bug Hunter"],
+   "lead": ["كل ما حول اللعبة كان يجب أن يشبهها: صفحة Google Play، وملصقات A4 للجامعة، ومنشورات إنستغرام وقصصه، ومنشور الإطلاق.", "Everything around the game had to look like the game: the Google Play page, A4 posters for campus, Instagram posts and stories, and the launch post."],
+   "facts": [
+    ["كل قطعة، من صور المتجر حتى القصص", "Every piece, from store art to stories"],
+    ["أكثر من 50 منشورًا على إنستغرام", "More than 50 Instagram posts"],
+    ["صفحتا متجر بالعربية والإنجليزية", "Arabic and English store pages"]
+   ],
+   "links": [
+    [
+     "https://play.google.com/store/apps/details?id=com.amer.bughunter",
+     ["شاهد صفحة المتجر على Google Play", "See the store page on Google Play"]
+    ]
+   ],
+   "show": [
+    "marketing-poster-dark",
+    "marketing-launch-post",
+    "marketing-poster-light"
+   ],
+   "coverAlt": ["ملصق Bug Hunter الداكن بمقاس A4 ومنشور الإطلاق على إنستغرام", "The dark A4 Bug Hunter poster and the launch post on Instagram"],
+   "storyH": ["إطلاق Bug Hunter بلا ميزانية إعلانات", "Bug Hunter’s launch with no ad budget"],
+   "story": [
+    {
+     "h": ["ملصقات Bug Hunter في الجامعة", "Campus posters for Bug Hunter"],
+     "p": ["لم يكن هناك مال للإعلانات، فكان على الطلاب أن يلتقوا Bug Hunter في الجامعة وفي المتجر وعلى إنستغرام.", "There was no money for ads. Students had to meet Bug Hunter on campus, in the store and on Instagram."],
+     "pics": ["marketing-poster-light", "marketing-poster-dark"]
+    },
+    {
+     "h": ["أسلوب واحد للمتجر والمنشورات", "One style for the store and posts"],
+     "p": ["صور المتجر والملصقات والمنشورات تستخدم شكل التطبيق نفسه: لوحات كود داكنة وأزرار عنبرية وتميمة الحشرة.", "Store screenshots, posters and posts use the app’s own look: dark code panels, amber buttons and the bug mascot."],
+     "pics": ["marketing-store-level", "marketing-carousel-1"]
+    },
+    {
+     "h": ["منشور وقصة لكل تحديث", "A post and a story for each update"],
+     "p": ["اختبارات برمجة يومية، ومنشور متعدد الشرائح يشرح اللعبة، ومنشور وقصة لكل تحديث مثل 3.1.1.", "Daily coding quizzes, carousels that explain the game, and a post and a story for each update, like 3.1.1."],
+     "pics": ["marketing-update-post", "marketing-story"]
+    }
+   ],
+   "galleries": [
+    {
+     "kind": "phones",
+     "h": ["صفحة Google Play", "The Google Play page"],
+     "p": ["ست من صور المتجر الثماني، لكل صورة سطر واحد عمّا تفعله الشاشة.", "Six of the eight store screenshots, each with one line on what the screen does."],
+     "items": [
+      "marketing-store-home",
+      "marketing-store-paths",
+      "marketing-store-level",
+      "marketing-store-boss",
+      "marketing-store-daily",
+      "marketing-store-lab"
+     ]
+    },
+    {
+     "kind": "posts",
+     "h": ["منشور الإطلاق والمنشور متعدد الشرائح على إنستغرام", "Instagram launch post and carousel"],
+     "p": ["المنشور الذي أعلن نزول اللعبة، وأولى الشرائح التي تشرحها.", "The post that said the game is out, and the first slides that explain it."],
+     "items": [
+      "marketing-launch-post",
+      "marketing-carousel-1",
+      "marketing-carousel-3"
+     ]
+    },
+    {
+     "kind": "posts",
+     "h": ["منشورات إنستغرام يومية للعبة", "Daily Instagram posts for the game"],
+     "p": ["شريحة عن مختبر الكود، واختبار ⁦C++⁩ يومي، ومنشور عن شهادة المعلّم الأكبر.", "A slide on the code lab, a daily C++ quiz and a post about the grand master certificate."],
+     "items": [
+      "marketing-carousel-5",
+      "marketing-daily-1",
+      "marketing-daily-3"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "workplace",
+   "type": [
+    "web"
+   ],
+   "name": ["محاكاة Virtual Workplace", "Virtual Workplace simulation"],
+   "card": ["محاكاة وظيفة يعمل فيها طلاب BTEC في شركة افتراضية.", "A job simulation where BTEC students work at a made-up company."],
+   "desc": ["يعمل الطالب موظفًا في شركة افتراضية: يحلّ التذاكر والمهام، ويتحدث مع الزبائن، ولكل قرار نتيجة. وفي النهاية يحصل على تقرير أداء.", "Students work as employees at a made-up company: they solve tickets and tasks, talk to customers, and every decision has a result. At the end they get a performance report."],
+   "h1": ["Virtual Workplace، محاكاة وظيفة لطلاب BTEC", "Virtual Workplace, a job simulation for BTEC students"],
+   "lead": ["يعمل الطالب موظفًا في شركة افتراضية: يحلّ التذاكر والمهام، ويتحدث مع الزبائن، ولكل قرار نتيجة. وفي النهاية يحصل على تقرير أداء.", "Students work as employees at a made-up company: they solve tickets and tasks, talk to customers, and every decision has a result. At the end they get a performance report."],
+   "facts": [
+    ["تسعة مختبرات، بالعربية والإنجليزية", "Nine labs, in Arabic and English"],
+    ["مبني بـ Next.js وSupabase", "Built with Next.js and Supabase"],
+    ["قُدّم لمسابقة في 7 كانون الأول 2026", "Entered in a competition on 7 December 2026"]
+   ],
+   "links": [
+    [
+     "https://workplace-sim-alpha.vercel.app",
+     ["افتح المحاكاة", "Open the live simulation"]
+    ],
+    [
+     "https://workplace-sim-alpha.vercel.app/demo-video.mp4",
+     ["شاهد فيديو العرض", "Watch the demo video"]
+    ]
+   ],
+   "show": ["workplace-home", "workplace-teacher"],
+   "coverAlt": ["مختبر الدعم الفني في Virtual Workplace: قائمة التذاكر، ومكتب عليه حاسوب بشاشة سوداء، والمحادثة مع الموظفة", "The Help Desk lab of Virtual Workplace: a ticket queue, a desk with a black-screen PC and the chat with the employee"],
+   "storyH": ["المشكلة التي تحلّها Virtual Workplace، وكيف تعمل", "The problem Virtual Workplace solves, and how it works"],
+   "story": [
+    {
+     "h": ["طلاب BTEC يقرؤون عن الوظائف بدل أن يمارسوها", "BTEC students read about jobs instead of doing them"],
+     "p": ["تشرح المقررات ما يفعله فني الدعم أو محلل الأعمال، لكن الشريحة لا تعطي الطالب تذكرة حقيقية ولا زبونًا قلقًا ولا موعدًا نهائيًا. تضع Virtual Workplace الطالب داخل الوظيفة: ينضم إلى شركة، ويحصل على دور ومدير، ثم يبدأ العمل.", "Coursework explains what an IT technician or a business analyst does, but a slide cannot give a student a real ticket, a worried customer or a deadline. Virtual Workplace puts them in the job: they join a company, get a role and a manager, and start work."],
+     "pics": [
+      "workplace-home"
+     ]
+    },
+    {
+     "h": ["ست تذاكر دعم فني في Meridian Tech", "Six Help Desk tickets at Meridian Tech"],
+     "p": ["في مسار الدعم الفني يعمل الطالب على قائمة التذاكر: حاسوب لا يعمل، وانقطاع الإنترنت، وحساب مقفل، وطابعة، وحاسوب بطيء، وبريد تصيّد. يفحص المكتب، ويسأل الموظف، ويختار الحل. والوقت يمضي أثناء العمل، فيفقد الزبون صبره، والخطوة الخاطئة تكلّف وقتًا.", "In IT Support the student works the ticket queue: a dead PC, no internet, a locked account, a printer, a slow PC and a phishing email. They look behind the desk, ask the user questions and pick a fix. The clock runs while they work, so the customer loses patience, and a wrong move costs time."],
+     "pics": [
+      "workplace-lab-en"
+     ]
+    },
+    {
+     "h": ["ثلاث مهام أعمال في Virtual Workplace", "Three Virtual Workplace business tasks"],
+     "p": ["في مسار الأعمال، في Crescent Retail، يعمل الطالب محلل أعمال مبتدئًا مع جدول بيانات حقيقي: النتائج الشهرية لمجلس الإدارة، وتدقيق فاتورة، وقرار استثمار. يفتح المستندات، ويجد الأدلة، ويكتب الملخص الذي طلبه مديره.", "In Business, at Crescent Retail, the student is a junior analyst with a working spreadsheet: the monthly results for the board, an invoice check and an investment decision. They open the documents, find the evidence and write the summary their manager asked for."],
+     "pics": [
+      "workplace-analyst"
+     ]
+    },
+    {
+     "h": ["تقرير أداء لكل طالب BTEC", "A performance report for every BTEC student"],
+     "p": ["يُبنى التقرير مما فعله الطالب لا مما حفظه: علامة من 100، وشريط لكل مهارة، والأدلة التي وجدها، وما يتدرب عليه بعد ذلك. يفتح المعلمون صفوفًا برمز انضمام ويتابعونها مباشرة: معدل الصف، والعلامة في كل مهمة، ومن يحتاج إلى مساعدة. وقدّمنا المشروع لمسابقة في 7 كانون الأول 2026.", "The report is built from what the student did, not what they memorised: a score out of 100, a bar for each skill, the evidence they found and what to practise next. Teachers open classes with a join code and follow them live: the class average, the score per task and who needs support. We entered the project in a competition on 7 December 2026."],
+     "pics": [
+      "workplace-teacher"
+     ]
+    }
+   ],
+   "galleries": [
+    {
+     "kind": "desktop",
+     "h": ["Virtual Workplace بالعربية، من اليمين إلى اليسار", "Virtual Workplace in Arabic, right to left"],
+     "p": ["كل شاشة وكل مهمة بالعربية أيضًا: مختبر الدعم الفني، ثم تقرير أداء بعلامة 99 من 100.", "Every screen and every task is in Arabic too: the Help Desk lab, then a performance report of 99 out of 100."],
+     "items": ["workplace-lab-ar", "workplace-report-ar"]
+    }
+   ],
+   "built": {
+    "h": ["كيف بنينا Virtual Workplace", "How we built Virtual Workplace"],
+    "p": ["تطبيق Next.js واحد للطلاب والمعلمين والمسؤول، ومحرك محاكاة بـ TypeScript خالص، وSupabase خلف الحسابات واللوحة المباشرة.", "One Next.js app for students, teachers and the admin, a simulation engine in plain TypeScript, and Supabase behind the accounts and the live dashboard."],
+    "stack": [
+     [
+      ["كل مهمة بيانات ومشهد", "Each task is data and a scene"],
+      ["تسع مهام فيها 114 إجراءً للطالب. في ملف السيناريو زرّ واحد، مثل «اضغط زر تشغيل الحاسوب»، له أربع نتائج تُختار حسب ما فعله الطالب قبله.", "Nine tasks with 114 student actions. In a scenario file one button, like Press the PC power button, has four outcomes, picked by what the student did before it."]
+     ],
+     [
+      ["محرك المحاكاة", "A simulation engine"],
+      ["دوال نقية بلا شاشات. الدالة ⁦tick()⁩ تقدّم الوقت: مع كل دقيقة يقلّ صبر الزبون، وتصل رسالة استعجال حين ينفد، وتقع أحداث في أوقات محددة.", "Pure functions with no screens in them. tick() moves the clock on: every minute the customer loses some patience, a hurried message comes when it runs low, and timed events fire."]
+     ],
+     [
+      ["التقرير", "The report"],
+      ["لكل مهارة وزن. والتواصل يحسب أيضًا شعور الزبون في النهاية، والمهمة غير المكتملة سقفها 60%.", "Each skill has a weight. Communication also counts how the customer feels at the end, and an unfinished task is capped at 60%."]
+     ],
+     [
+      ["مشهد React لكل مكتب", "A React scene for each desk"],
+      ["المكتب مكوّن React. أزراره ترسل الإجراء إلى المحرك فقط، وتظهر النتيجة بحركة من framer-motion.", "The desk is a React component. Its buttons only send an action to the engine, and the result slides in with framer-motion."]
+     ],
+     [
+      ["Next.js 15 وReact 19 وTypeScript", "Next.js 15, React 19 and TypeScript"],
+      ["صفحات الطالب والمعلم والمسؤول في تطبيق واحد: نحو 7,900 سطر TypeScript، بتنسيق Tailwind CSS 4.", "The student, teacher and admin pages in one app: about 7,900 lines of TypeScript, styled with Tailwind CSS 4."]
+     ],
+     [
+      ["Supabase", "Supabase"],
+      ["الحسابات والصفوف والنتائج لثلاثة أدوار: الطالب والمعلم والمسؤول. وتتحدّث لوحة المعلم مباشرة من دون إعادة تحميل.", "Accounts, classes and results for three roles: student, teacher and admin. The teacher’s dashboard updates live, with no refresh."]
+     ],
+     [
+      ["العربية والإنجليزية", "Arabic and English"],
+      ["الواجهة وكل مهمة بعربية كاملة من اليمين إلى اليسار، بخط IBM Plex Sans Arabic إلى جانب Inter.", "The interface and every task in full right-to-left Arabic, in IBM Plex Sans Arabic beside Inter."]
+     ]
+    ],
+    "code": [
+     "workplace-code-scenario",
+     "workplace-code-clock",
+     "workplace-code-scoring",
+     "workplace-code-scene"
+    ]
+   }
+  },
+  {
+   "slug": "wasla",
+   "type": [
+    "brand",
+    "web",
+    "video"
+   ],
+   "name": ["هوية وصلة وموقعها", "Wasla brand and website"],
+   "card": ["الاسم والشعار والألوان والمتجر الذي تطلب منه خدماتنا.", "The name, logo, colours and the store you order our services from."],
+   "desc": ["اسم واحد وعلامة واحدة للتصميم والتطبيقات والمواقع، ومتجر يعمل يختار منه العميل الخدمة ويطلبها. وصلة تعني الرابط: من الفكرة إلى منتج جاهز.", "One name and one mark for design, apps and websites, and a live store where clients pick a service and order it. Wasla means “a link”: from the idea to a working product."],
+   "h1": ["وصلة، هويتنا ومتجرنا", "Wasla, our own brand and store"],
+   "lead": ["اسم واحد وعلامة واحدة للتصميم والتطبيقات والمواقع، ومتجر يعمل يختار منه العميل الخدمة ويطلبها. وصلة تعني الرابط: من الفكرة إلى منتج جاهز.", "One name and one mark for design, apps and websites, and a live store where clients pick a service and order it. Wasla means “a link”: from the idea to a working product."],
+   "facts": [
+    ["الاسم والشعار والألوان والفيديو والموقع", "Name, logo, colours, reel and website"],
+    ["موقع يعمل، بالعربية والإنجليزية", "Live website, in Arabic and English"],
+    ["إنستغرام ⁦@wasla.j⁩", "Instagram @wasla.j"]
+   ],
+   "links": [
+    [
+     "../",
+     ["افتح موقع وصلة", "Open the Wasla website"]
+    ],
+    [
+     "https://www.instagram.com/wasla.j/",
+     ["شاهد ⁦@wasla.j⁩ على إنستغرام", "See @wasla.j on Instagram"]
+    ]
+   ],
+   "show": [
+    "wasla-site-hero",
+    "wasla-site-phone-hero",
+    "wasla-site-phone-services"
+   ],
+   "coverAlt": ["موقع وصلة: من الفكرة إلى منتج شغّال", "The Wasla website: from the idea to a product that works"],
+   "storyH": ["الاسم والعلامة والفيديو والمتجر", "The name, the mark, the reel and the store"],
+   "story": [
+    {
+     "h": ["اسم بلغتين", "A name in two languages"],
+     "p": ["احتجنا اسمًا يلفظه العملاء بالعربية والإنجليزية، وعلامة تبقى واضحة بحجم صورة الحساب.", "We needed a name clients can say in Arabic and English, and a mark that still reads at profile-picture size."],
+     "pics": [
+      "wasla-logo-dark"
+     ]
+    },
+    {
+     "h": ["علامة من نقطتين ومنحنى", "A mark of two dots and a curve"],
+     "p": ["نقطة مفرغة هي الفكرة، يصلها منحنى واحد بنقطة ممتلئة هي المنتج الجاهز. الحبر ⁦#0E1116⁩، والورق ⁦#F4F2EC⁩، وليموني واحد ⁦#C8F560⁩.", "A hollow dot, the idea, joined by one curve to a full dot, the finished product. Ink #0E1116, paper #F4F2EC and one lime, #C8F560."],
+     "pics": [
+      "wasla-logo-light"
+     ]
+    },
+    {
+     "h": ["أول فيديو لوصلة", "The first Wasla reel"],
+     "p": ["فيديو قصير بالألوان نفسها افتتح صفحة ⁦@wasla.j⁩ ويقول ما يصنعه الاستوديو.", "A short video in the same colours opened the @wasla.j page and says what the studio makes."],
+     "pics": [
+      "wasla-reel-1",
+      "wasla-reel-2",
+      "wasla-reel-3"
+     ]
+    },
+    {
+     "h": ["متجر يستقبل الطلبات", "A store that takes orders"],
+     "p": ["يختار العميل الخدمة ويرى سعرها ومدتها ويضيفها إلى السلة. يصلنا الطلب رسالة على واتساب.", "Clients pick a service, see its price and time, and add it to a cart. The order reaches us as a WhatsApp message."],
+     "pics": [
+      "wasla-site-services"
+     ]
+    }
+   ],
+   "galleries": [
+    {
+     "kind": "desktop",
+     "h": ["موقع وصلة", "The Wasla website"],
+     "p": ["صمّمناه بألوان الهوية، الحبر والورق والليموني، وبنيناه بـ HTML وCSS وJavaScript. يعمل بالعربية والإنجليزية، وفيه وضع داكن.", "Designed in the brand’s ink, paper and lime and built in HTML, CSS and JavaScript. It works in Arabic and English, with a dark mode."],
+     "items": [
+      "wasla-site-hero"
+     ]
+    },
+    {
+     "kind": "desktop",
+     "h": ["كل خدمة بسعرها ومدتها", "Every service, with a price and a time"],
+     "p": ["مواقع وتطبيقات وتصميم وأنظمة، لكل منها سعر مبدئي بالدولار ومدة تنفيذ.", "Websites, apps, design and systems, each with a starting price in dollars and how long it takes."],
+     "items": [
+      "wasla-site-services"
+     ]
+    },
+    {
+     "kind": "phones",
+     "h": ["وصلة على الهاتف", "Wasla on a phone"],
+     "p": ["أغلب العملاء يفتحونه من إنستغرام على الهاتف، فكل جزء منه مريح بيد واحدة.", "Most clients open it from Instagram on a phone, so every part fits one hand."],
+     "items": [
+      "wasla-site-phone-hero",
+      "wasla-site-phone-services",
+      "wasla-site-phone-idea"
+     ]
+    },
+    {
+     "kind": "reels",
+     "h": ["فيديو وصلة", "The Wasla reel"],
+     "p": ["اضغط عليه لتشغيله بالصوت: فيديو افتتاح الصفحة بألوان الهوية.", "Press it to play with sound: the reel that opened the page, in the brand’s colours."],
+     "items": [
+      [
+       "wasla-1",
+       ["هل لديك فكرة؟", "Have an idea?"]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "masar",
+   "type": [
+    "app"
+   ],
+   "name": ["تطبيق مسار", "Masar study app"],
+   "card": ["تطبيق مذاكرة من هاكاثون ⁦JORDAN.NEXT()⁩، صنعه فريق من ثلاثة.", "A study app from the JORDAN.NEXT() hackathon, made by a team of three."],
+   "desc": ["بنيناه مع زميلين في هاكاثون ⁦JORDAN.NEXT()⁩ ضمن مسار التعليم. اختبار قصير يحدّد ما يعرفه الطالب، وخطة يومية تركّز على أكثر ما تسأل عنه الامتحانات السابقة.", "Built with two teammates at the JORDAN.NEXT() hackathon, Education track. A short test maps what a student knows, and a daily plan targets what past exams ask most."],
+   "h1": ["مسار، تطبيق مذاكرة للامتحانات", "Masar, a study app for exams"],
+   "lead": ["بنيناه مع زميلين في هاكاثون ⁦JORDAN.NEXT()⁩ ضمن مسار التعليم. اختبار قصير يحدّد ما يعرفه الطالب، وخطة يومية تركّز على أكثر ما تسأل عنه الامتحانات السابقة.", "Built with two teammates at the JORDAN.NEXT() hackathon, Education track. A short test maps what a student knows, and a daily plan targets what past exams ask most."],
+   "facts": [
+    ["الألوان والوضع الداكن وشاشتا المرشد والملف الشخصي", "Colours, dark mode, mentor and profile screens"],
+    ["فريق من ثلاثة طلاب", "Team of three students"],
+    ["مبني بـ Flutter في هاكاثون", "Built in Flutter at a hackathon"]
+   ],
+   "links": [],
+   "show": [
+    "masar-rafeeq-dark",
+    "masar-home-light",
+    "masar-onboarding",
+    "masar-home-dark",
+    "masar-profile-dark"
+   ],
+   "coverAlt": ["ثلاث شاشات من مسار: الأسئلة الأولى، ورفيق المرشد في الوضع الداكن، وخطة اليوم", "Three Masar screens: the first questions, Rafeeq the mentor in dark mode and today’s plan"],
+   "storyH": ["المشكلة التي يحلّها مسار، ودورنا فيه", "The problem Masar solves, and our part"],
+   "story": [
+    {
+     "h": ["الطلاب يراجعون بلا خطة مذاكرة", "Students revise without a study plan"],
+     "p": ["يراجعون كل موضوع بالطريقة نفسها، دون أن يعرفوا أيّها يسأل عنه امتحانهم فعلًا.", "They revise every topic the same way, without knowing which ones their exam really asks about."],
+     "pics": ["masar-onboarding", "masar-diagnostic"]
+    },
+    {
+     "h": ["خطة مذاكرة من امتحانات سابقة حقيقية", "A study plan from real past exams"],
+     "p": ["نسبة جاهزية لكل موضوع، وخطة مبنية على امتحانات سابقة حقيقية، ورفيق، مرشد يشرح بعد إجابتين خاطئتين.", "A readiness score per topic, a plan weighted by real past papers, and Rafeeq, a mentor who explains after two wrong answers."],
+     "pics": ["masar-map", "masar-home-dark"]
+    },
+    {
+     "h": ["ما صمّمناه في تطبيق مسار", "What we designed in the Masar app"],
+     "p": ["نظام الألوان، الكحلي ⁦#24477B⁩ والتركوازي ⁦#44BFB7⁩، مع وضع داكن كامل؛ وشاشة ترحيب رفيق؛ والملف الشخصي بإحصاءاته.", "The colour system, navy #24477B and teal #44BFB7, with a full dark mode; Rafeeq’s welcome screen; and the profile with its stats."],
+     "pics": ["masar-rafeeq-dark", "masar-profile-dark"]
+    }
+   ],
+   "galleries": [
+    {
+     "kind": "phones",
+     "h": ["شاشاتنا، بالوضعين الداكن والفاتح", "Our screens, in dark and light"],
+     "p": ["الشاشات التي صمّمناها، بوضعي نظام الألوان.", "The screens we made, in both modes of the colour system."],
+     "items": [
+      "masar-rafeeq-dark",
+      "masar-rafeeq-light",
+      "masar-profile-light",
+      "masar-appearance",
+      "masar-home-dark",
+      "masar-home-light"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "pocketdeck",
+   "type": [
+    "app"
+   ],
+   "name": ["تطبيق PocketDeck", "PocketDeck PC control app"],
+   "card": ["تطبيق Flutter يحوّل هاتفًا قديمًا إلى لوحة تحكم بالحاسوب.", "A Flutter app that turns an old phone into a control panel for a PC."],
+   "desc": ["تطبيق Flutter لهاتف قديم، مع وكيل Python صغير على الحاسوب. يعرض حمل الجهاز لحظة بلحظة، ويتحكم بالموسيقى والصوت، ويعمل لوحةَ لمس ولوحة مفاتيح.", "A Flutter app for an old Android phone, with a small Python agent on the PC. It shows the PC’s load live, controls music and volume, and works as a touchpad and keyboard."],
+   "h1": ["PocketDeck، لوحة تحكم بالحاسوب", "PocketDeck, a control panel for a PC"],
+   "lead": ["تطبيق Flutter لهاتف قديم، مع وكيل Python صغير على الحاسوب. يعرض حمل الجهاز لحظة بلحظة، ويتحكم بالموسيقى والصوت، ويعمل لوحةَ لمس ولوحة مفاتيح.", "A Flutter app for an old Android phone, with a small Python agent on the PC. It shows the PC’s load live, controls music and volume, and works as a touchpad and keyboard."],
+   "facts": [
+    ["تطبيق Flutter ووكيل Python", "Flutter app and a Python agent"],
+    ["ستة تبويبات على هاتف قديم", "Six tabs on one old phone"],
+    ["عبر Wi-Fi أو كابل USB", "Wi-Fi or a USB cable"]
+   ],
+   "links": [],
+   "show": [
+    "pocketdeck-monitor",
+    "pocketdeck-deck",
+    "pocketdeck-media",
+    "pocketdeck-power",
+    "pocketdeck-share"
+   ],
+   "coverAlt": ["ثلاثة تبويبات من PocketDeck: أزرار الاختصارات، والمراقبة برسوم حيّة من الحاسوب، والوسائط", "Three PocketDeck tabs: the shortcut buttons, the Monitor with live charts from the PC, and media"],
+   "storyH": ["لماذا بنينا PocketDeck، وكيف يعمل", "Why we built PocketDeck, and how it works"],
+   "story": [
+    {
+     "h": ["فكرة PocketDeck", "The idea behind PocketDeck"],
+     "p": ["بدأت الفكرة من فيديو لهاتف يُستعمل شاشةً ثانية للحاسوب. أردنا من الهاتف الاحتياطي أكثر من ذلك: أرقام الجهاز لحظة بلحظة، والتحكم بالأغاني التي تعمل في Brave، واتصالًا بكابل USB إلى جانب Wi-Fi.", "It started with a reel of a phone used as a second screen for a PC. We wanted more from a spare phone: the PC’s live numbers, control of the songs playing in Brave, and a link over a USB cable as well as Wi-Fi."],
+     "pics": ["pocketdeck-monitor", "pocketdeck-media"]
+    },
+    {
+     "h": ["تطبيق Flutter ووكيل Python", "A Flutter app and a Python agent"],
+     "p": ["وكيل صغير على الحاسوب يقرأ المعالج والذاكرة وكرت الشاشة والشبكة والقرص والبطارية كل ثانية ويرسلها إلى الهاتف. يقترن الهاتف مرة واحدة برمز من ستة أرقام، ولا يُنفَّذ أي أمر من دون هذا الاقتران.", "A small agent on the PC reads the CPU, memory, GPU, network, disk and battery every second and sends them to the phone. The phone pairs once with a six-digit PIN, and every command needs that pairing."],
+     "pics": ["pocketdeck-power", "pocketdeck-deck"]
+    },
+    {
+     "h": ["ستة تبويبات في PocketDeck على هاتف واحد", "Six PocketDeck tabs on one phone"],
+     "p": ["المراقبة، وClaude، وأزرار الاختصارات، والوسائط مع صوت كل تطبيق، ولوحة لمس مع لوحة مفاتيح، ومشاركة الملفات والحافظة والروابط.", "Monitor, Claude, a deck of shortcut buttons, media with the volume of each app, a touchpad with a keyboard, and sharing for files, the clipboard and links."],
+     "pics": ["pocketdeck-pad", "pocketdeck-share"]
+    }
+   ],
+   "galleries": [
+    {
+     "kind": "phones",
+     "h": ["كل تبويبات PocketDeck", "Every PocketDeck tab"],
+     "p": ["شاشات حقيقية من التطبيق وهو متصل بالحاسوب.", "Real screens from the app while it was linked to a PC."],
+     "items": [
+      "pocketdeck-monitor",
+      "pocketdeck-power",
+      "pocketdeck-deck",
+      "pocketdeck-media",
+      "pocketdeck-pad",
+      "pocketdeck-share"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "travel-jo",
+   "type": [
+    "app"
+   ],
+   "name": ["تطبيق Travel JO", "Travel JO tourism app"],
+   "card": ["تصميم تطبيق سياحي للأردن بالعربية والإنجليزية والفرنسية.", "The design of a tourism app for Jordan in Arabic, English and French."],
+   "desc": ["مشروع تعلّم، وأول ملف كبير لمؤسس وصلة في Figma، صُمّم على مدى ثمانية أشهر: أماكن مثل البتراء ووادي الموجب، وتأجير السيارات، والمرشدون، والدفع، بثلاث لغات.", "A learning project and the first big Figma file by Wasla’s founder, designed over eight months: places like Petra and Wadi Mujib, car rental, tour guides and payment, in three languages."],
+   "h1": ["Travel JO، تطبيق سياحي للأردن", "Travel JO, a tourism app for Jordan"],
+   "lead": ["مشروع تعلّم، وأول ملف كبير لمؤسس وصلة في Figma، صُمّم على مدى ثمانية أشهر: أماكن مثل البتراء ووادي الموجب، وتأجير السيارات، والمرشدون، والدفع، بثلاث لغات.", "A learning project and the first big Figma file by Wasla’s founder, designed over eight months: places like Petra and Wadi Mujib, car rental, tour guides and payment, in three languages."],
+   "facts": [
+    ["كل الشاشات من تصميم شخص واحد", "Every screen by one designer"],
+    ["نحو ثمانية أشهر", "About eight months"],
+    ["221 إطارًا في ملف واحد", "221 frames in one file"]
+   ],
+   "links": [],
+   "show": [
+    "travel-jo-001",
+    "travel-jo-038",
+    "travel-jo-012",
+    "travel-jo-014",
+    "travel-jo-049"
+   ],
+   "coverAlt": ["ثلاث شاشات من Travel JO: الأماكن بالواقع الافتراضي، والترحيب فوق البتراء، والمرشدون", "Three Travel JO screens: places in virtual reality, the welcome over Petra and tour guides"],
+   "storyH": ["المشكلة التي يحلّها تطبيق Travel JO", "The problem the Travel JO app solves"],
+   "story": [
+    {
+     "h": ["التخطيط لرحلة إلى الأردن عبر مواقع عدة", "Planning a Jordan trip on several sites"],
+     "p": ["يقرأ الزائر عن المكان في موقع، ويستأجر سيارة من موقع آخر، ويبحث عن مرشد في موقع ثالث.", "A visitor reads about a place on one site, rents a car on another and looks for a guide on a third."],
+     "pics": ["travel-jo-038", "travel-jo-049"]
+    },
+    {
+     "h": ["تطبيق واحد بثلاث لغات", "One app in three languages"],
+     "p": ["كل مكان بقصته وصوره، ومكاتب التأجير بسياراتها، والمرشدون، والرحلات المحفوظة، والدفع.", "Each place with its story and photographs, rental offices with their cars, guides, saved trips and payment."],
+     "pics": ["travel-jo-012", "travel-jo-017"]
+    },
+    {
+     "h": ["ما علّمنا إياه هذا التطبيق", "What this app taught us"],
+     "p": ["أسلوبه مبكر، تركوازي ومزدحم. علّمنا الإطارات والمكوّنات وتخطيط ثلاث لغات، ولماذا يأتي نظام التصميم أولًا.", "It is an early style, teal and busy. It taught us frames, components, three-language layouts and why the design system comes first."],
+     "pics": ["travel-jo-board", "travel-jo-001"]
+    }
+   ],
+   "galleries": [
+    {
+     "kind": "phones",
+     "h": ["الأماكن واللغات في التطبيق", "Places and languages in the app"],
+     "p": ["ستة من 221 إطارًا: الترحيب، والبتراء بالعربية والفرنسية، والأماكن.", "Six of the 221 frames: the welcome, Petra in Arabic and French, and the places."],
+     "items": [
+      "travel-jo-001",
+      "travel-jo-010",
+      "travel-jo-012",
+      "travel-jo-017",
+      "travel-jo-038",
+      "travel-jo-049"
+     ]
+    },
+    {
+     "kind": "phones",
+     "h": ["تأجير السيارات والمرشدون والدفع في التطبيق", "Car rental, guides and payment in the app"],
+     "p": ["ستة أخرى: مكاتب التأجير، والمرشدون بالعربية، والدفع، والملف الشخصي بالفرنسية.", "Six more: rental offices, guides in Arabic, payment and the profile in French."],
+     "items": [
+      "travel-jo-014",
+      "travel-jo-018",
+      "travel-jo-022",
+      "travel-jo-066",
+      "travel-jo-057",
+      "travel-jo-069"
+     ]
+    }
+   ]
+  }
+ ],
+ "labels": {
+  "bug-hunter-home": ["الرئيسية: المرحلة التالية مفتوحة كمحرّر كود", "Home: the next level open like a code editor"],
+  "bug-hunter-paths": ["المسارات: اللغات كمستكشف ملفات", "Paths: the languages as a file explorer"],
+  "bug-hunter-language": ["مسار ⁦C++⁩ ومراحله", "The C++ path with its levels"],
+  "bug-hunter-game": ["مرحلة: سطر الخطأ تحته خط أحمر", "A level: the bug line underlined in red"],
+  "bug-hunter-result": ["شاشة النتيجة بعد الإصلاح", "The result screen after the fix"],
+  "bug-hunter-lesson": ["درس قصير قبل المرحلة", "A short lesson before the level"],
+  "bug-hunter-daily": ["خطأ اليوم", "The daily bug"],
+  "bug-hunter-boss": ["مرحلة الزعيم", "A boss fight level"],
+  "bug-hunter-duel": ["مبارزة مباشرة بين لاعبَين", "A live duel between two players"],
+  "bug-hunter-profile": ["الملف الشخصي والتقدّم في كل لغة", "The profile with progress per language"],
+  "bug-hunter-code-golf": ["جولف الكود: أقصر إجابة تعمل", "Code golf: the shortest working answer"],
+  "bug-hunter-pet": ["الحشرة الأليفة التي تكبر كلما لعبت", "The pet bug that grows as you play"],
+  "bug-hunter-ipad-home": ["الرئيسية على الآيباد", "Home on an iPad"],
+  "bug-hunter-ipad-game": ["مرحلة على الآيباد", "A level on an iPad"],
+  "bug-hunter-ipad-paths": ["المسارات على الآيباد", "Paths on an iPad"],
+  "ieee-post-left": ["المنشور الأيسر: التكنولوجيا من أجل الإنسانية", "Left post: Tech for humanity"],
+  "ieee-post-middle": ["المنشور الأوسط: SIGHT قريبًا", "Middle post: SIGHT is coming soon"],
+  "ieee-post-right": ["المنشور الأيمن: جاهز لبناء تكنولوجيا تساعد؟", "Right post: Ready to build tech that helps?"],
+  "ieee-lockup": ["شعار SIGHT PU المركّب على الأبيض", "The SIGHT PU logo lockup on white"],
+  "ieee-pfp": ["صورة حساب إنستغرام الدائرية", "The round Instagram profile picture"],
+  "marketing-store-home": ["صورة المتجر: الرئيسية", "Store screenshot: home"],
+  "marketing-store-paths": ["صورة المتجر: المسارات", "Store screenshot: paths"],
+  "marketing-store-level": ["صورة المتجر: مرحلة", "Store screenshot: a level"],
+  "marketing-store-boss": ["صورة المتجر: مرحلة الزعيم", "Store screenshot: the boss fight"],
+  "marketing-store-daily": ["صورة المتجر: خطأ اليوم", "Store screenshot: the daily bug"],
+  "marketing-store-lab": ["صورة المتجر: مختبر الكود", "Store screenshot: the code lab"],
+  "marketing-launch-post": ["منشور الإطلاق: اللعبة نزلت", "The launch post: the game is out"],
+  "marketing-carousel-1": ["منشور متعدد الشرائح، الشريحة 1: تعلّم البرمجة وأنت تلعب", "Carousel, slide 1: learn to code while you play"],
+  "marketing-carousel-3": ["منشور متعدد الشرائح، الشريحة 3: 13 منطقة و330 مرحلة", "Carousel, slide 3: 13 zones and 330 levels"],
+  "marketing-carousel-5": ["منشور متعدد الشرائح، الشريحة 5: دروس ومختبر للكود", "Carousel, slide 5: lessons and a code lab"],
+  "marketing-daily-1": ["اختبار يومي: قيمة bool في ⁦C++⁩", "Daily quiz: a C++ bool"],
+  "marketing-daily-3": ["منشور يومي: شهادة المعلّم الأكبر", "Daily post: the grand master certificate"],
+  "workplace-lab-ar": ["مختبر الدعم الفني بالعربية", "The Help Desk lab in Arabic"],
+  "workplace-report-ar": ["تقرير بعلامة 99 من 100", "A report of 99 out of 100"],
+  "workplace-code-scenario": ["كود من scenario.ts: إجراء الضغط على زر تشغيل الحاسوب ونتائجه الأربع", "Code from scenario.ts: the Press the PC power button action and its four outcomes"],
+  "workplace-code-clock": ["كود من core.ts: الدالة tick التي تدير الوقت وصبر الزبون", "Code from core.ts: the tick function that runs the clock and the customer’s patience"],
+  "workplace-code-scoring": ["كود من scoring.ts: الدالة buildReport التي تحسب علامة كل مهارة بوزنها", "Code from scoring.ts: the buildReport function that scores each skill by its weight"],
+  "workplace-code-scene": ["كود من Scene.tsx: أزرار مشهد المكتب والنتيجة المتحركة", "Code from Scene.tsx: the desk scene’s buttons and the animated result"],
+  "wasla-site-hero": ["الشاشة الأولى: اختر ما تريد بناءه", "The first screen: pick what you want to build"],
+  "wasla-site-services": ["كل الخدمات بأسعارها ومددها", "All the services, with prices and times"],
+  "wasla-site-phone-hero": ["الشاشة الأولى", "The first screen"],
+  "wasla-site-phone-services": ["قائمة الخدمات", "The services list"],
+  "wasla-site-phone-idea": ["مشروع خاص والأسئلة", "A custom project and the questions"],
+  "masar-rafeeq-dark": ["ترحيب رفيق، داكن", "Rafeeq’s welcome, dark"],
+  "masar-rafeeq-light": ["ترحيب رفيق، فاتح", "Rafeeq’s welcome, light"],
+  "masar-profile-light": ["الملف الشخصي، فاتح", "The profile, light"],
+  "masar-appearance": ["إعداد المظهر", "The appearance setting"],
+  "masar-home-dark": ["الرئيسية بالألوان الداكنة", "Home in the dark colours"],
+  "masar-home-light": ["الرئيسية بالألوان الفاتحة", "Home in the light colours"],
+  "pocketdeck-monitor": ["المراقبة: المعالج والذاكرة وكرت الشاشة", "Monitor: CPU, memory and GPU"],
+  "pocketdeck-power": ["القرص والبطارية ومدة التشغيل", "Disk, battery and uptime"],
+  "pocketdeck-deck": ["ثمانية أزرار اختصار", "Eight shortcut buttons"],
+  "pocketdeck-media": ["الوسائط وصوت كل تطبيق", "Media and the volume of each app"],
+  "pocketdeck-pad": ["لوحة اللمس ولوحة المفاتيح", "Touchpad and keyboard"],
+  "pocketdeck-share": ["الملفات والحافظة والروابط", "Files, clipboard and links"],
+  "travel-jo-001": ["شاشة الترحيب فوق البتراء", "The welcome screen over Petra"],
+  "travel-jo-010": ["إنشاء حساب", "Sign up"],
+  "travel-jo-012": ["صفحة البتراء بالعربية", "The Petra page in Arabic"],
+  "travel-jo-017": ["صفحة البتراء بالفرنسية", "The Petra page in French"],
+  "travel-jo-038": ["أماكن للمشاهدة بالواقع الافتراضي", "Places to see in virtual reality"],
+  "travel-jo-049": ["المرشدون السياحيون", "Tour guides"],
+  "travel-jo-014": ["مكتب تأجير سيارات وسياراته", "A car rental office with its cars"],
+  "travel-jo-018": ["مكتب تأجير آخر في عمّان", "Another rental office in Amman"],
+  "travel-jo-022": ["صفحة مكتب تأجير بالعربية", "A rental office page in Arabic"],
+  "travel-jo-066": ["المرشدون السياحيون بالعربية", "Tour guides in Arabic"],
+  "travel-jo-057": ["اختيار طريقة الدفع", "Choosing a payment method"],
+  "travel-jo-069": ["الملف الشخصي والإعدادات بالفرنسية", "The profile and settings in French"],
+  "bug-hunter-design-system": ["نظام تصميم Bug Hunter 3.0 في Figma", "The Bug Hunter 3.0 design system in Figma"],
+  "bug-hunter-v2-home": ["Bug Hunter 2.0: الرئيسية بتدرّجات النيون", "Bug Hunter 2.0: home, with neon gradients"],
+  "bug-hunter-v2-level": ["Bug Hunter 2.0: مرحلة", "Bug Hunter 2.0: a level"],
+  "amer-coding": ["عامر يعمل على حاسوبه، من فوق كتفه", "Amer working on his laptop, seen from over his shoulder"],
+  "marketing-poster-dark": ["ملصق A4 الداكن مع رمز QR إلى Google Play", "The dark A4 poster, with a QR code to Google Play"],
+  "marketing-poster-light": ["ملصق A4 الفاتح مع رمز QR إلى Google Play", "The light A4 poster, with a QR code to Google Play"],
+  "marketing-update-post": ["منشور تحديث 3.1.1", "The post for update 3.1.1"],
+  "marketing-story": ["قصة تحديث 3.1.1", "The story for update 3.1.1"],
+  "ieee-triptych": ["المنشورات الثلاثة متصلة في صورة عريضة واحدة والحلقة تمتد عبرها", "The three posts joined into one wide picture, the ring running across them"],
+  "ieee-grid": ["المنشورات في شبكة حساب إنستغرام", "The posts on the Instagram profile grid"],
+  "reel-i-plus-plus": ["فيديو اختبار ⁦i++⁩: السؤال", "The i++ quiz reel: the question"],
+  "reel-i-plus-plus-b": ["فيديو اختبار ⁦i++⁩: الكود", "The i++ quiz reel: the code"],
+  "reel-cpp-cheat-sheet": ["فيديو ملخّص ⁦C++⁩: البداية", "The C++ cheat sheet reel: its opening"],
+  "reel-cpp-cheat-sheet-b": ["فيديو ملخّص ⁦C++⁩: القسمة الصحيحة", "The C++ cheat sheet reel: the right division"],
+  "reel-cpp-in-a-minute": ["⁦C++⁩ في دقيقة: البداية", "C++ in a minute: its opening"],
+  "reel-cpp-in-a-minute-b": ["⁦C++⁩ في دقيقة: طباعة وقراءة", "C++ in a minute: printing and reading"],
+  "reel-python-in-a-minute": ["Python في دقيقة: البداية", "Python in a minute: its opening"],
+  "workplace-home": ["الصفحة الرئيسية لـ Virtual Workplace: «لا تتعلم عن الوظيفة فقط، بل مارسها»", "The Virtual Workplace home page: “Don’t just learn about the job. Do the job.”"],
+  "workplace-lab-en": ["مختبر الدعم الفني: الجهة الخلفية للحاسوب والمحادثة مع موظفة المالية", "The Help Desk lab: the back of the PC and the chat with the finance officer"],
+  "workplace-analyst": ["مختبر محلل الأعمال: كتابة ملخص نتائج تشرين الأول", "The business analyst lab: writing the October results summary"],
+  "workplace-teacher": ["لوحة المعلم: 11 طالبًا ومعدل الصف", "The teacher’s dashboard: 11 students and the class average"],
+  "wasla-logo-dark": ["شعار وصلة على الحبر", "The Wasla logo on ink"],
+  "wasla-logo-light": ["شعار وصلة على الورق", "The Wasla logo on paper"],
+  "wasla-reel-1": ["فيديو وصلة: هل لديك فكرة تطبيق أو موقع؟", "The Wasla reel: do you have an idea for an app or a website?"],
+  "wasla-reel-2": ["فيديو وصلة: كل شيء في مكان واحد", "The Wasla reel: everything in one place"],
+  "wasla-reel-3": ["فيديو وصلة: آخر مشروع، لعبة كاملة", "The Wasla reel: the last project, a whole game"],
+  "masar-onboarding": ["أسئلة مسار الأولى", "Masar’s first questions"],
+  "masar-diagnostic": ["الاختبار التشخيصي مع تقييم فوري", "The diagnostic test with instant feedback"],
+  "masar-map": ["خريطة المفاهيم مع الجاهزية لكل موضوع", "The concept map with readiness per topic"],
+  "masar-profile-dark": ["الملف الشخصي، داكن", "The profile, dark"],
+  "travel-jo-board": ["لوحة Travel JO كاملة في Figma", "The whole Travel JO board in Figma"],
+  "amer-table": ["عامر الدلق بسترة بيضاء يعمل على حاسوبه على طاولة مشتركة", "Amer AL Dalaq in a white jacket, working on a laptop at a shared table"]
+ }
+}
