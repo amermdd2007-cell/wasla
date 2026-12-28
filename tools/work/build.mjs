@@ -101,7 +101,7 @@ page({file:'index.html',cur:'page',share:'wasla-logo-dark-1280.webp',
 <section class="w sec"><div class="in"><div class="sh">${T('h2',['من أول تصميم حتى المتجر','From the first design to the store'])}${T('p',['هكذا وصلت لعبة Bug Hunter إلى Google Play، وهكذا نعمل على كل تطبيق.','This is how Bug Hunter reached Google Play, and how we work on every app.'])}</div>
 ${story([
  {h:['نظام المنتج في Figma أولًا','The product system in Figma first'],p:['الألوان والخطوط والمكوّنات تدخل Figma أولًا، ثم تُبنى كل شاشة من هذه القطع فيبقى التطبيق قطعة واحدة.','Colours, type and components go into Figma first. Every screen is then built from those parts, so the app stays one piece.'],pics:['bug-hunter-design-system','bug-hunter-game']},
- {h:['البناء بـ Flutter','Built in Flutter'],p:['نكتب التطبيق من ملف Figma نفسه، بالعربية والإنجليزية، وننشره على Google Play.','We write the app from the same Figma file, in Arabic and English, and publish it on Google Play.'],pics:['amer-coding']},
+ {h:['البناء بـ Flutter','Built in Flutter'],p:['نكتب التطبيق من ملف Figma نفسه، بالعربية والإنجليزية، وننشره على Google Play.','We write the app from the same Figma file, in Arabic and English, and publish it on Google Play.'],pics:['bug-hunter-home','bug-hunter-result']},
  {h:['منشورات وفيديوهات الإطلاق','Launch posts and reels'],p:['صور المتجر والملصقات وفيديوهات إنستغرام، كلها بأسلوب التطبيق نفسه.','Store art, posters and Instagram reels, all in the app’s own style.'],pics:['marketing-poster-dark','marketing-launch-post']}])}
 </div></section>
 <section class="who w sec"><div class="in">${img('amer-table','(max-width:860px) 92vw, 680px').replace('<img ','<img class="ph" ')}<div>${T('h2',['عامر الدلق، مؤسس وصلة','Amer AL Dalaq, founder of Wasla'])}
