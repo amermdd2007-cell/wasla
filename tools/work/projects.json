@@ -722,12 +722,7 @@
     ["القائمة بالعربية والإنجليزية", "Menu in Arabic and English"],
     ["يفتح في المتصفح، دون تنزيل تطبيق", "Opens in the browser, no app to download"]
    ],
-   "links": [
-    [
-     "https://amermdd2007-cell.github.io/sufra/?t=5",
-     ["جرّب القائمة", "Try the menu"]
-    ]
-   ],
+   "links": [],
    "show": ["sufra-menu", "sufra-item", "sufra-cart", "sufra-track", "sufra-ready-phone"],
    "coverAlt": ["شاشات سُفرة على الهاتف: القائمة والصنف والطلب ومتابعته", "Sufra on a phone: the menu, a dish, the order and its tracking"],
    "storyH": ["رحلة الطلب، من الكود على الطاولة حتى التقديم", "The order’s journey, from the code on the table to serving"],
