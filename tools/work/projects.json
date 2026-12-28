@@ -707,9 +707,80 @@
      ]
     }
    ]
+  },
+  {
+   "slug": "sufra",
+   "type": ["web"],
+   "name": ["سُفرة", "Sufra"],
+   "card": ["قائمة مطعم يطلب منها الزبون من طاولته، مع شاشة للكاشير وشاشة للمطبخ.", "A restaurant menu guests order from at their table, with a cashier screen and a kitchen screen."],
+   "desc": ["يمسح الزبون الكود على طاولته، فيتصفّح القائمة ويطلب من هاتفه. يصل الطلب إلى الكاشير ثم إلى المطبخ، ويتابع الزبون حالته حتى يجهز.", "Guests scan the code on their table, browse the menu and order from their phone. The order goes to the cashier, then the kitchen, and the guest follows it until it is ready."],
+   "h1": ["سُفرة، الطلب من الطاولة للمطاعم", "Sufra, table ordering for restaurants"],
+   "lead": ["يمسح الزبون الكود على طاولته، فيتصفّح القائمة ويطلب من هاتفه. يصل الطلب إلى الكاشير ثم إلى المطبخ، ويتابع الزبون حالته حتى يجهز.", "Guests scan the code on their table, browse the menu and order from their phone. The order goes to the cashier, then the kitchen, and the guest follows it until it is ready."],
+   "facts": [
+    ["نموذج تجريبي، والأصناف والأسعار للعرض", "A demo, with sample dishes and prices"],
+    ["19 صنفًا و20 طاولة", "19 dishes and 20 tables"],
+    ["القائمة بالعربية والإنجليزية", "Menu in Arabic and English"],
+    ["يفتح في المتصفح، دون تنزيل تطبيق", "Opens in the browser, no app to download"]
+   ],
+   "links": [
+    [
+     "https://amermdd2007-cell.github.io/sufra/?t=5",
+     ["جرّب القائمة", "Try the menu"]
+    ]
+   ],
+   "show": ["sufra-menu", "sufra-item", "sufra-cart", "sufra-track", "sufra-ready-phone"],
+   "coverAlt": ["شاشات سُفرة على الهاتف: القائمة والصنف والطلب ومتابعته", "Sufra on a phone: the menu, a dish, the order and its tracking"],
+   "storyH": ["رحلة الطلب، من الكود على الطاولة حتى التقديم", "The order’s journey, from the code on the table to serving"],
+   "story": [
+    {
+     "h": ["كود لكل طاولة", "A code for every table"],
+     "p": ["صفحة واحدة تجهّز بطاقات الطاولات للطباعة. كل كود يفتح القائمة ورقم الطاولة محدّد فيها، فلا يكتبه الزبون.", "One page prepares the table cards for printing. Each code opens the menu with the table number already set, so the guest never types it."],
+     "pics": ["sufra-qr"]
+    },
+    {
+     "h": ["الزبون يختار ويطلب", "The guest picks and orders"],
+     "p": ["يختار الزبون الحجم والإضافات، ويكتب ملاحظة للمطبخ، ويرى المجموع قبل الإرسال. وإذا ضعف الإنترنت، يبقى الطلب محفوظًا على هاتفه ويُرسل عند عودته.", "Guests choose the size and extras, write a note for the kitchen and see the total before sending. If the connection drops, the order stays saved on the phone and goes out when it returns."],
+     "pics": ["sufra-item", "sufra-cart"]
+    },
+    {
+     "h": ["الكاشير يؤكّد والمطبخ يحضّر", "The cashier confirms, the kitchen cooks"],
+     "p": ["يرنّ التنبيه مع كل طلب جديد حتى يردّ عليه أحد. يؤكّده الكاشير فينتقل إلى المطبخ، وملاحظة الزبون ظاهرة عليه.", "Each new order rings until someone answers it. The cashier confirms it and it moves to the kitchen, with the guest’s note marked on it."],
+     "pics": ["sufra-kitchen"]
+    },
+    {
+     "h": ["الطعام جاهز، والكل يعرف", "The food is ready, and everyone knows"],
+     "p": ["حين ينهي المطبخ الطلب، يظهر تنبيه للكاشير برقم الطاولة، وتتغيّر شاشة الزبون في اللحظة نفسها.", "When the kitchen finishes an order, the cashier gets an alert with the table number, and the guest’s screen changes at the same moment."],
+     "pics": ["sufra-cashier"]
+    }
+   ],
+   "galleries": [
+    {
+     "kind": "phones",
+     "h": ["سُفرة على هاتف الزبون", "Sufra on the guest’s phone"],
+     "p": ["القائمة بالعربية والإنجليزية، ومتابعة الطلب خطوة بخطوة. ومن الصفحة نفسها ينادي الزبون النادل أو يطلب الحساب.", "The menu in Arabic and English, and the order tracked step by step. Guests can also call the waiter or ask for the bill from the same page."],
+     "items": ["sufra-menu", "sufra-menu-en", "sufra-list", "sufra-track", "sufra-ready-phone"]
+    },
+    {
+     "kind": "desktop",
+     "h": ["شاشات المطعم", "The restaurant’s screens"],
+     "p": ["شاشة للكاشير، وشاشة للمطبخ، وصفحة للأصناف: يطفئ الموظف الصنف الذي نفد، فيظهر ذلك في قائمة كل زبون.", "A cashier screen, a kitchen screen and a dishes page: staff switch off a dish that has run out, and every guest’s menu shows it."],
+     "items": ["sufra-cashier", "sufra-kitchen", "sufra-stock"]
+    }
+   ]
   }
  ],
  "labels": {
+  "sufra-menu": ["القائمة بالعربية", "The menu in Arabic"],
+  "sufra-menu-en": ["القائمة بالإنجليزية", "The menu in English"],
+  "sufra-list": ["قسم المشاوي", "The grills section"],
+  "sufra-item": ["صنف مع إضافاته وملاحظة للمطبخ", "A dish with its extras and a kitchen note"],
+  "sufra-cart": ["الطلب ومجموعه قبل الإرسال", "The order and its total before sending"],
+  "sufra-track": ["الطلب قيد التحضير", "The order while it is cooking"],
+  "sufra-ready-phone": ["الطلب جاهز", "The order is ready"],
+  "sufra-cashier": ["شاشة الكاشير مع تنبيه بطلب جاهز للطاولة 5", "The cashier screen with an alert that table 5’s order is ready"],
+  "sufra-kitchen": ["شاشة المطبخ: طلب بالانتظار وطلبان قيد التحضير", "The kitchen screen: one order waiting and two cooking"],
+  "sufra-stock": ["صفحة الأصناف، لإيقاف ما نفد منها", "The dishes page, for switching off what has run out"],
+  "sufra-qr": ["بطاقات الطاولات بأكوادها، جاهزة للطباعة", "Table cards with their codes, ready to print"],
   "bug-hunter-home": ["الرئيسية: المرحلة التالية مفتوحة كمحرّر كود", "Home: the next level open like a code editor"],
   "bug-hunter-paths": ["المسارات: اللغات كمستكشف ملفات", "Paths: the languages as a file explorer"],
   "bug-hunter-language": ["مسار ⁦C++⁩ ومراحله", "The C++ path with its levels"],
